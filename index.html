@@ -23,7 +23,7 @@ body{
   padding-bottom: calc(100px + env(safe-area-inset-bottom));
   transition: background 0.3s ease, color 0.3s ease;
 }
-body.on-home{ padding-top: 0; }
+body.on-home{ padding-top: 66px; }
 .container{ width:100%; max-width:420px; margin: 0 auto; }
 /* ================= 暗黑模式 ================= */
 body.dark-mode{
@@ -683,20 +683,24 @@ body.subject-ee.dark-mode .fab-back{
 }
 /* ================= 顶部玻璃状态栏 ================= */
 .top-bar{
-  position: sticky;
-  top: 0;
-  left: 0; right: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0;
   display: none; justify-content: center;
   z-index: 998; pointer-events: none;
   margin: 0;
-  padding: 10px 0 10px;
-  background: linear-gradient(180deg, rgba(240,249,255,0.96) 0%, rgba(240,249,255,0.88) 56%, rgba(240,249,255,0) 100%);
+  padding: 8px 0 10px;
+  background: rgba(240,249,255,0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255,255,255,0.65);
 }
 body.dark-mode .top-bar{
-  background: linear-gradient(180deg, rgba(15,23,42,0.96) 0%, rgba(15,23,42,0.88) 56%, rgba(15,23,42,0) 100%);
+  background: rgba(15,23,42,0.94);
+  border-bottom-color: rgba(148,197,255,0.16);
 }
 body.subject-ee:not(.dark-mode) .top-bar{
-  background: linear-gradient(180deg, rgba(248,255,251,0.96) 0%, rgba(248,255,251,0.88) 56%, rgba(248,255,251,0) 100%);
+  background: rgba(248,255,251,0.94);
+  border-bottom-color: rgba(167,243,208,0.65);
 }
 body.on-home .top-bar{ display: flex; }
 .top-bar-inner{
