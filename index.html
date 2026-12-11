@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>职教高考信息技术 · 淡蓝科技版</title>
 <style>
+/* 根元素：避免切换学科时出现横向滚动条与滚动条宽度跳变 */
+html{ overflow-x: hidden; scrollbar-gutter: stable; }
+
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,system-ui}
 *{ -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -725,6 +728,7 @@ body.on-home .top-bar{ display: flex; }
 }
 .top-toggle{
   flex: 0 0 auto;
+  min-width: 92px;
   height: 30px; padding: 0 12px 0 10px;
   border-radius: 999px;
   border: 1px solid rgba(255,255,255,0.72);
@@ -1084,9 +1088,15 @@ body.subject-ee::after{ opacity: 1; }
 }
 body.slide-out .container{
   animation: appSlideOut 0.20s cubic-bezier(0.4,0,0.2,1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 body.slide-in .container{
   animation: appSlideIn 0.30s cubic-bezier(0.22,1,0.36,1) forwards;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 body.chrome-swap .top-logo,
 body.chrome-swap .top-toggle{
