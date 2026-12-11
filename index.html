@@ -1673,6 +1673,19 @@ body.dark-mode .phrase-skip-btn{
 }
 body.subject-ee .phrase-skip-btn{ color:#065f46; }
 body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
+/* 状态栏中间的学科切换提示 */
+.top-bar-msg{
+  flex: 1 1 auto; min-width: 0;
+  text-align: center; font-size: 12px; font-weight: 700;
+  color: #2563eb; letter-spacing: 0.2px; white-space: nowrap;
+  opacity: 0; transform: translateY(2px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.top-bar-msg.show{ opacity: 1; transform: translateY(0); }
+body.dark-mode .top-bar-msg{ color: #93c5fd; }
+body.subject-ee .top-bar-msg{ color: #047857; }
+body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
 </style>
 </head>
 <body>
@@ -1683,6 +1696,7 @@ body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
       <span class="top-logo-mark">信</span>
       <span class="top-logo-text">信息技术</span>
     </div>
+    <span class="top-bar-msg" id="topBarMsg" aria-live="polite"></span>
     <button type="button" class="top-toggle" id="topSubjectBtn" onclick="toggleSubject()" aria-label="切换到电工电子">
       <span class="top-toggle-icon">⚡</span><span class="top-toggle-label">电工</span>
     </button>
@@ -2139,6 +2153,18 @@ function slideSwap(apply){
     setTimeout(function(){ body.classList.remove("chrome-swap"); }, 420);
   }, 200);
 }
+let subjectMsgTimer = null;
+function flashSubjectMsg(text){
+  const el = document.getElementById("topBarMsg");
+  if(!el){
+    showToast(text);
+    return;
+  }
+  el.textContent = text;
+  el.classList.add("show");
+  if(subjectMsgTimer) clearTimeout(subjectMsgTimer);
+  subjectMsgTimer = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+}
 function toggleSubject(){
   if(subjectLock) return;
   subjectLock = true;
@@ -2148,7 +2174,7 @@ function toggleSubject(){
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced) applySubject();
   else slideSwap(applySubject);
-  showToast(subjectMode === "ee" ? "⚡ 已切换到电工电子" : "💻 已切换到信息技术");
+  flashSubjectMsg(subjectMode === "ee" ? "已切换到电工电子" : "已切换到信息技术");
 }
 
 /* ================= 倒计时 ================= */
