@@ -1310,13 +1310,9 @@ body.subject-ee.dark-mode .top-toggle{
 /* ================= 主页入口卡片 / 我的页统计 / 错题库明细 ================= */
 .home-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
 .home-credit{
-  display: none;
-  position: fixed; left: 0; right: 0;
-  bottom: calc(70px + env(safe-area-inset-bottom));
   text-align: center; font-size: 11px; letter-spacing: 0.4px;
-  color: #94a3b8; z-index: 998; pointer-events: none;
+  color: #94a3b8; padding: 16px 0 4px;
 }
-body.on-home .home-credit{ display: block; }
 body.dark-mode .home-credit{ color:#64748b; }
 .entry-card{
   position: relative;
@@ -1649,7 +1645,6 @@ body.dark-mode .data-tip{ color:#64748b; }
     </button>
   </div>
 </div>
-<div class="home-credit" id="homeCredit">本网页由 赵志诚 同学 制作</div>
 <!-- 词条放大查看 -->
 <div class="vocab-modal" id="vocabModal" onclick="closeVocabModal()">
   <div class="vocab-modal-box" onclick="event.stopPropagation()">
@@ -1712,6 +1707,7 @@ body.dark-mode .data-tip{ color:#64748b; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
