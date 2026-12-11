@@ -448,7 +448,7 @@ body.dark-mode .phrase-progress-wrap{
 .phrase-feedback{ text-align:center; font-size:15px; font-weight:600; min-height:24px; margin-bottom:10px; }
 .phrase-feedback.right{ color:#10b981; }
 .phrase-feedback.wrong{ color:#ef4444; }
-.phrase-hint-row{ display:flex; justify-content:center; margin-bottom:10px; }
+.phrase-hint-row{ display:flex; justify-content:center; gap:10px; margin-bottom:10px; }
 .phrase-hint-btn{
   border:1.5px solid #3b82f6; background:#eff6ff; border-radius:12px;
   padding:8px 16px; font-size:13px; font-weight:600; color:#1d4ed8;
@@ -1630,6 +1630,27 @@ body.dark-mode .data-tip{ color:#64748b; }
 /* 页面统一内边距 */
 .page-pad{ padding:0 16px; }
 .theme-row-flat{ border-top:none; margin-top:0; }
+/* 刷题：跳过按钮（磨砂玻璃） */
+.phrase-skip-btn{
+  border:1px solid rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.56);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  border-radius:12px; padding:8px 18px;
+  font-size:13px; font-weight:600; color:#475569;
+  cursor:pointer;
+  box-shadow: 0 6px 16px rgba(59,130,246,0.12), inset 0 1px 0 rgba(255,255,255,0.80);
+  transition: transform 0.16s cubic-bezier(0.34,1.4,0.64,1), background 0.2s ease;
+}
+.phrase-skip-btn:active{ transform: scale(0.96); background: rgba(255,255,255,0.72); }
+body.dark-mode .phrase-skip-btn{
+  background: rgba(30,41,59,0.55);
+  border-color: rgba(148,197,255,0.20);
+  color:#cbd5e1;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+body.subject-ee .phrase-skip-btn{ color:#065f46; }
+body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
 </style>
 </head>
 <body>
@@ -1759,6 +1780,7 @@ body.dark-mode .data-tip{ color:#64748b; }
       <div class="phrase-options" id="phraseOptions"></div>
       <div class="phrase-hint-row">
         <button class="phrase-hint-btn" onclick="showPhraseHint()">💡 提示</button>
+        <button class="phrase-skip-btn" id="phraseSkipBtn" onclick="skipPhrase()">跳过</button>
       </div>
       <div class="phrase-hint-box" id="phraseHintBox"></div>
       <div class="phrase-feedback" id="phraseFeedback"></div>
@@ -1769,6 +1791,7 @@ body.dark-mode .data-tip{ color:#64748b; }
         <div class="score-sheet-item"><span class="score-sheet-label">总题数</span><span class="score-sheet-value" id="phraseScoreTotal">0</span></div>
         <div class="score-sheet-item"><span class="score-sheet-label">正确数</span><span class="score-sheet-value" id="phraseScoreRight">0</span></div>
         <div class="score-sheet-item"><span class="score-sheet-label">错误数</span><span class="score-sheet-value" id="phraseScoreWrong">0</span></div>
+        <div class="score-sheet-item"><span class="score-sheet-label">跳过数</span><span class="score-sheet-value" id="phraseScoreSkip">0</span></div>
         <div class="score-sheet-item"><span class="score-sheet-label">正确率</span><span class="score-sheet-value" id="phraseScoreRate">0%</span></div>
       </div>
       <button class="btn-done" onclick="startPhraseRound()">完成，开始下一组</button>
@@ -3197,6 +3220,7 @@ function startPhraseRound(){
   phraseRound.right = 0;
   phraseRound.wrong = 0;
   phraseRound.answered = 0;
+  phraseRound.skipped = 0;
   phraseRound.active = true;
   phraseAnswered = false;
 
@@ -3274,6 +3298,24 @@ function answerPhrase(idx, btn){
     else renderPhraseQuestion();
   }, idx === q.answer ? 850 : 1400);
 }
+function skipPhrase(){
+  if(!phraseRound.active || phraseAnswered) return;
+  const q = phraseRound.queue[phraseRound.index];
+  if(!q) return;
+  phraseAnswered = true;
+  if(phraseTimer){ clearTimeout(phraseTimer); phraseTimer = null; }
+  phraseRound.skipped = (phraseRound.skipped || 0) + 1;
+  phraseRound.answered++;
+  logStudy(1);
+  bumpAch("answered");
+  markSubjectStudied();
+  updatePhraseProgress();
+  phraseTimer = setTimeout(function(){
+    phraseRound.index++;
+    if(phraseRound.index >= phraseRound.queue.length) finishPhraseRound();
+    else renderPhraseQuestion();
+  }, 220);
+}
 function showPhraseHint(){
   const q = phraseRound.queue[phraseRound.index];
   if(!q) return;
@@ -3294,6 +3336,7 @@ function finishPhraseRound(){
   setTxt("phraseScoreTotal", total);
   setTxt("phraseScoreRight", right);
   setTxt("phraseScoreWrong", wrong);
+  setTxt("phraseScoreSkip", phraseRound.skipped || 0);
   setTxt("phraseScoreRate", rate + "%");
   const normal = document.getElementById("phraseNormalArea");
   const score = document.getElementById("phraseScoreArea");
