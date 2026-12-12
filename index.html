@@ -28,7 +28,7 @@ body{
   padding-bottom: calc(100px + env(safe-area-inset-bottom));
   transition: background 0.3s ease, color 0.3s ease;
 }
-body.on-home{ padding-top: 82px; }
+body.has-topbar{ padding-top: 82px; }
 .container{ width:100%; max-width:420px; margin: 0 auto; }
 /* ================= 暗黑模式 ================= */
 body.dark-mode{
@@ -707,7 +707,7 @@ body.subject-ee:not(.dark-mode) .top-bar{
   background: rgba(248,255,251,0.94);
   border-bottom-color: rgba(167,243,208,0.65);
 }
-body.on-home .top-bar{ display: flex; }
+body.has-topbar .top-bar{ display: flex; }
 .top-bar-inner{
   width: calc(100% - 32px); max-width: 390px;
   padding: 6px 8px 6px 10px;
@@ -1865,7 +1865,7 @@ body.subject-ee .ach-modal-close{ background: rgba(16,185,129,0.90); box-shadow:
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.15</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.16</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -3331,6 +3331,7 @@ function showPage(id, navId){
   });
   currentNavId = navId || "";
   document.body.classList.toggle("on-home", id === "mainPage");
+  document.body.classList.toggle("has-topbar", id === "mainPage" || id === "profileView");
   document.body.classList.toggle("on-vocab-list", id === "vocabListView");
   document.body.classList.toggle("in-vocab", id === "vocabTypeView" || id === "vocabListView");
   document.body.classList.toggle("in-memo", id === "cardSubView");
@@ -4280,6 +4281,7 @@ function init(){
   applyTheme();
   applySubject();
   document.body.classList.add("on-home");
+  document.body.classList.add("has-topbar");
   updateCountdown();
   bindStaticEvents();
   renderHomeStats();
