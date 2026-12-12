@@ -1865,7 +1865,7 @@ body.subject-ee .ach-modal-close{ background: rgba(16,185,129,0.90); box-shadow:
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.11</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.13</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2493,12 +2493,7 @@ const IT_QUESTIONS = [
   { id: "q85", tag: "命令实操", q: "把网络共享文件夹映射为本地盘符，应使用？", options: ["net use", "net share", "ipconfig", "route add"], answer: 0, hintPhrase: "映射网络驱动器", hintMeaning: "net use" },
   { id: "q86", tag: "命令实操", q: "测试目标主机某个端口是否开放，可使用的命令是？", options: ["telnet 主机 端口", "ping 主机", "ipconfig", "net share"], answer: 0, hintPhrase: "远程登录命令", hintMeaning: "telnet 主机 端口" },
   /* 计算机基础 · 办公与系统 */
-  { id: "q87", tag: "计算机基础", q: "Word 中把选中文字加粗的快捷键是？", options: ["Ctrl+B", "Ctrl+U", "Ctrl+I", "Ctrl+P"], answer: 0, hintPhrase: "B 即 Bold", hintMeaning: "Ctrl+B" },
-  { id: "q88", tag: "计算机基础", q: "Excel 中求一组数据平均值的函数是？", options: ["SUM", "AVERAGE", "COUNT", "MAX"], answer: 1, hintPhrase: "平均值函数", hintMeaning: "AVERAGE" },
-  { id: "q89", tag: "计算机基础", q: "Excel 中 $A$1 这种引用方式属于？", options: ["相对引用", "绝对引用", "混合引用", "三维引用"], answer: 1, hintPhrase: "行列都锁定", hintMeaning: "绝对引用" },
-  { id: "q90", tag: "计算机基础", q: "PowerPoint 中从当前幻灯片开始放映的快捷键是？", options: ["F5", "Shift+F5", "Ctrl+F5", "Alt+F5"], answer: 1, hintPhrase: "带 Shift 从当前页", hintMeaning: "Shift+F5" },
   { id: "q91", tag: "计算机基础", q: "下列不属于操作系统功能的是？", options: ["处理器管理", "存储管理", "文件管理", "编译源程序"], answer: 3, hintPhrase: "编译由编译程序完成", hintMeaning: "编译源程序不属于操作系统" },
-  { id: "q92", tag: "计算机基础", q: "Windows 中彻底删除文件、不放入回收站的快捷键是？", options: ["Delete", "Shift+Delete", "Ctrl+Delete", "Alt+Delete"], answer: 1, hintPhrase: "按住 Shift", hintMeaning: "Shift+Delete" },
   { id: "q93", tag: "计算机基础", q: "下列属于应用软件的是？", options: ["Windows", "Linux", "设备驱动程序", "WPS Office"], answer: 3, hintPhrase: "面向具体任务", hintMeaning: "WPS Office 是应用软件" },
   { id: "q94", tag: "计算机基础", q: "计算机中数据的最小单位是？", options: ["字节", "位（bit）", "字", "双字"], answer: 1, hintPhrase: "0 或 1", hintMeaning: "位（bit）" },
   { id: "q95", tag: "计算机基础", q: "一个字节（Byte）等于多少位（bit）？", options: ["4 位", "8 位", "16 位", "32 位"], answer: 1, hintPhrase: "1B=8bit", hintMeaning: "8 位" },
@@ -2561,11 +2556,6 @@ const IT_QUESTIONS = [
   { id: "q145", tag: "网络基础", q: "172.16.0.0/16 的广播地址是？", options: ["172.16.0.255", "172.16.255.255", "172.255.255.255", "172.16.0.0"], answer: 1, hintPhrase: "主机位全 1", hintMeaning: "172.16.255.255" },
   { id: "q146", tag: "网络基础", q: "在 20Mbps 带宽下传输 10MB 文件，理论最短时间约为？", options: ["2 秒", "4 秒", "8 秒", "20 秒"], answer: 1, hintPhrase: "80Mb÷20Mbps", hintMeaning: "4 秒" },
   /* 第三批：计算机基础与办公 */
-  { id: "q147", tag: "计算机基础", q: "从回收站中删除文件后，该文件将？", options: ["被彻底删除", "可通过还原恢复", "移动到桌面", "被自动压缩"], answer: 0, hintPhrase: "清空回收站就找不回了", hintMeaning: "被彻底删除" },
-  { id: "q148", tag: "计算机基础", q: "Windows 中查看文件属性的快捷键是？", options: ["Alt+Enter", "Ctrl+Enter", "Shift+Enter", "F2"], answer: 0, hintPhrase: "属性对话框", hintMeaning: "Alt+Enter" },
-  { id: "q149", tag: "计算机基础", q: "Excel 中 SUM(A1:A5) 的作用是？", options: ["求平均值", "求和", "计数", "求最大值"], answer: 1, hintPhrase: "SUM 即求和", hintMeaning: "对 A1~A5 求和" },
-  { id: "q150", tag: "计算机基础", q: "Excel 中 IF 函数的作用是？", options: ["条件判断", "求和", "查找", "排序"], answer: 0, hintPhrase: "满足条件返回一个值", hintMeaning: "条件判断" },
-  { id: "q151", tag: "计算机基础", q: "PowerPoint 中为对象设置动画，应使用哪个选项卡？", options: ["开始", "插入", "动画", "视图"], answer: 2, hintPhrase: "动画选项卡", hintMeaning: "「动画」选项卡" },
   { id: "q152", tag: "计算机基础", q: "浏览器中清除缓存的常见目的是？", options: ["提高网速", "解决页面显示异常", "删除收藏夹", "关闭弹窗广告"], answer: 1, hintPhrase: "旧缓存可能导致页面错乱", hintMeaning: "解决页面显示异常" },
   { id: "q153", tag: "计算机基础", q: "电子邮件地址中 @ 前面的部分是？", options: ["域名", "用户名", "服务器名", "协议名"], answer: 1, hintPhrase: "用户名@域名", hintMeaning: "用户名" },
   { id: "q154", tag: "计算机基础", q: "下列属于操作系统的是？", options: ["Word", "Photoshop", "HarmonyOS", "Chrome"], answer: 2, hintPhrase: "管理硬件的系统软件", hintMeaning: "HarmonyOS 是操作系统" },
@@ -2596,12 +2586,7 @@ const IT_QUESTIONS = [
   /* 命令实操 · 第三批 */
   { id: "q175", tag: "命令实操", q: "查看当前系统所有进程的命令是？", options: ["tasklist", "netstat", "ipconfig", "ping"], answer: 0, hintPhrase: "任务列表", hintMeaning: "tasklist" },
   { id: "q176", tag: "命令实操", q: "ping 命令中参数 -t 的作用是？", options: ["只发送 4 个包", "持续发送直到中断", "显示路由信息", "指定数据包大小"], answer: 1, hintPhrase: "一直 ping 下去", hintMeaning: "持续发送，Ctrl+C 停止" },
-  /* 第四批：计算机基础与办公 */
-  { id: "q177", tag: "计算机基础", q: "Windows 中在多个窗口之间切换的快捷键是？", options: ["Alt+Tab", "Ctrl+Tab", "Shift+Tab", "Win+E"], answer: 0, hintPhrase: "Alt 加 Tab", hintMeaning: "Alt+Tab" },
-  { id: "q178", tag: "计算机基础", q: "Excel 中求一组数据最大值的函数是？", options: ["MIN", "MAX", "AVERAGE", "SUM"], answer: 1, hintPhrase: "Maximum", hintMeaning: "MAX" },
-  { id: "q179", tag: "计算机基础", q: "Excel 中 A1=10、A2=20，公式 =A1+A2 的结果是？", options: ["10", "20", "30", "1020"], answer: 2, hintPhrase: "数值相加", hintMeaning: "30" },
-  { id: "q180", tag: "计算机基础", q: "Word 中保存文档的快捷键是？", options: ["Ctrl+S", "Ctrl+P", "Ctrl+O", "Ctrl+N"], answer: 0, hintPhrase: "S 即 Save", hintMeaning: "Ctrl+S" },
-  { id: "q181", tag: "计算机基础", q: "路径 C:\\Users\\a\\b.txt 中，a 是？", options: ["文件名", "文件夹名", "盘符", "扩展名"], answer: 1, hintPhrase: "反斜杠分隔层级", hintMeaning: "文件夹名" },
+  /* 第四批：计算机基础与办公 */
   { id: "q182", tag: "计算机基础", q: "下列存储器中，断电后数据仍能保留的是？", options: ["RAM", "硬盘", "CPU 缓存", "寄存器"], answer: 1, hintPhrase: "非易失性存储", hintMeaning: "硬盘" },
   { id: "q183", tag: "计算机基础", q: "1TB 等于多少 GB？", options: ["1000", "1024", "512", "2048"], answer: 1, hintPhrase: "按 1024 换算", hintMeaning: "1024GB" },
   { id: "q184", tag: "计算机基础", q: "CPU 主频的常用单位是？", options: ["GB", "MB/s", "GHz", "Mbps"], answer: 2, hintPhrase: "每秒振荡次数", hintMeaning: "GHz" },
@@ -2630,17 +2615,12 @@ const IT_QUESTIONS = [
   /* 命令实操 · 第四批 */
   { id: "q203", tag: "命令实操", q: "ipconfig 命令的主要作用是？", options: ["查看本机 IP 配置", "测试连通性", "查看路由表", "解析域名"], answer: 0, hintPhrase: "IP 配置", hintMeaning: "查看 IP 配置" },
   { id: "q204", tag: "命令实操", q: "ping 127.0.0.1 主要用于？", options: ["测试本机 TCP/IP 协议栈是否正常", "测试外网连通", "查看路由", "解析域名"], answer: 0, hintPhrase: "本机回环地址", hintMeaning: "测试本机协议栈" },
-  /* 第五批：计算机基础 */
-  { id: "q205", tag: "计算机基础", q: "Windows 中新建文件夹的快捷键是？", options: ["Ctrl+N", "Ctrl+Shift+N", "Alt+N", "Win+N"], answer: 1, hintPhrase: "带 Shift", hintMeaning: "Ctrl+Shift+N" },
-  { id: "q206", tag: "计算机基础", q: "Excel 中进行排序和筛选，应使用哪个选项卡？", options: ["数据", "插入", "页面布局", "审阅"], answer: 0, hintPhrase: "排序筛选", hintMeaning: "「数据」选项卡" },
-  { id: "q207", tag: "计算机基础", q: "Excel 中 $A$1 与 A1 的区别是？", options: ["$A$1 是绝对引用，A1 是相对引用", "两者完全相同", "A1 是绝对引用", "两者都不能复制"], answer: 0, hintPhrase: "美元符号锁定", hintMeaning: "$ 表示绝对引用" },
-  { id: "q208", tag: "计算机基础", q: "Word 中插入页眉页脚应使用哪个选项卡？", options: ["插入", "开始", "视图", "引用"], answer: 0, hintPhrase: "页眉页脚在插入里", hintMeaning: "「插入」选项卡" },
+  /* 第五批：计算机基础 */
   { id: "q209", tag: "计算机基础", q: "计算机软件通常分为？", options: ["系统软件和应用软件", "免费软件和收费软件", "中文软件和英文软件", "单机软件和联网软件"], answer: 0, hintPhrase: "按功能划分", hintMeaning: "系统软件与应用软件" },
   { id: "q210", tag: "计算机基础", q: "显示器分辨率的单位是？", options: ["像素", "点/英寸", "赫兹", "位"], answer: 0, hintPhrase: "1920×1080", hintMeaning: "像素" },
   { id: "q211", tag: "计算机基础", q: "计算机的字长是指？", options: ["CPU 一次能处理的二进制位数", "内存容量大小", "硬盘容量大小", "屏幕尺寸大小"], answer: 0, hintPhrase: "32 位、64 位", hintMeaning: "一次处理的二进制位数" },
   { id: "q212", tag: "计算机基础", q: "Unicode 编码的主要作用是？", options: ["统一表示世界各国的文字", "压缩文件", "加密数据", "提高网速"], answer: 0, hintPhrase: "万国码", hintMeaning: "统一表示各国文字" },
   { id: "q213", tag: "计算机基础", q: "下列属于压缩文件格式的是？", options: [".zip", ".docx", ".exe", ".mp3"], answer: 0, hintPhrase: "打包压缩", hintMeaning: ".zip" },
-  { id: "q214", tag: "计算机基础", q: "剪贴板的作用是？", options: ["临时存放复制或剪切的内容", "永久保存文件", "查杀病毒", "加快开机速度"], answer: 0, hintPhrase: "复制粘贴的中转站", hintMeaning: "临时存放复制内容" },
   /* 网络基础 · 第五批 */
   { id: "q215", tag: "网络基础", q: "按传输介质划分，计算机网络可分为？", options: ["有线网和无线网", "局域网和广域网", "星型网和环型网", "公网和私网"], answer: 0, hintPhrase: "用什么传", hintMeaning: "有线网与无线网" },
   { id: "q216", tag: "网络基础", q: "集线器所有端口共享带宽，而交换机的每个端口？", options: ["独享带宽", "共享带宽", "不使用带宽", "带宽更低"], answer: 0, hintPhrase: "交换更高效", hintMeaning: "每个端口独享带宽" },
@@ -2670,12 +2650,7 @@ const IT_QUESTIONS = [
   { id: "q237", tag: "计算机基础", q: "1MB 等于多少 KB？", options: ["512", "1000", "1024", "2048"], answer: 2, hintPhrase: "按 1024 换算", hintMeaning: "1024KB" },
   { id: "q238", tag: "计算机基础", q: "计算机硬件五大部分中不包括？", options: ["运算器", "控制器", "操作系统", "存储器"], answer: 2, hintPhrase: "操作系统是软件", hintMeaning: "操作系统属于软件" },
   { id: "q239", tag: "计算机基础", q: "断电后数据仍能保存的存储器是？", options: ["RAM", "ROM", "CPU 缓存", "寄存器"], answer: 1, hintPhrase: "只读存储器", hintMeaning: "ROM" },
-  { id: "q240", tag: "计算机基础", q: "Windows 回收站默认占用磁盘空间的比例约为？", options: ["5%", "10%", "30%", "50%"], answer: 1, hintPhrase: "系统默认值", hintMeaning: "约 10%" },
-  { id: "q241", tag: "计算机基础", q: "桌面快捷方式图标的右下角通常带有什么标记？", options: ["小箭头", "小锁", "小星星", "无标记"], answer: 0, hintPhrase: "快捷方式标识", hintMeaning: "左下角小箭头" },
-  { id: "q242", tag: "计算机基础", q: "扩展名为 .pptx 的文件是？", options: ["Word 文档", "Excel 工作簿", "演示文稿", "图片"], answer: 2, hintPhrase: "PowerPoint", hintMeaning: "演示文稿" },
-  { id: "q243", tag: "计算机基础", q: "Windows 中撤销上一步操作的快捷键是？", options: ["Ctrl+Z", "Ctrl+Y", "Ctrl+X", "Ctrl+V"], answer: 0, hintPhrase: "Z 即撤销", hintMeaning: "Ctrl+Z" },
   { id: "q244", tag: "计算机基础", q: "在 UTF-8 编码中，一个常用汉字通常占用？", options: ["1 个字节", "2 个字节", "3 个字节", "4 个字节"], answer: 2, hintPhrase: "UTF-8 变长编码", hintMeaning: "通常 3 个字节" },
-  { id: "q245", tag: "计算机基础", q: "显示器刷新率的单位是？", options: ["Hz", "ppi", "bit", "Mbps"], answer: 0, hintPhrase: "每秒刷新次数", hintMeaning: "赫兹 Hz" },
   { id: "q246", tag: "计算机基础", q: "计算机能直接识别并执行的程序是？", options: ["源程序", "机器语言程序", "汇编源程序", "高级语言程序"], answer: 1, hintPhrase: "二进制指令", hintMeaning: "机器语言程序" },
   { id: "q247", tag: "网络基础", q: "OSI 参考模型中负责路由选择的是？", options: ["物理层", "数据链路层", "网络层", "传输层"], answer: 2, hintPhrase: "选路与寻址", hintMeaning: "网络层" },
   { id: "q248", tag: "网络基础", q: "数据链路层的主要功能是？", options: ["路由选择", "成帧与差错控制", "端到端传输", "数据压缩"], answer: 1, hintPhrase: "帧的封装与校验", hintMeaning: "成帧与差错控制" },
@@ -2730,7 +2705,32 @@ const IT_QUESTIONS = [
   { id: "q297", tag: "命令实操", q: "查看本机 ARP 缓存表使用？", options: ["arp -a", "arp -d", "netstat -r", "route add"], answer: 0, hintPhrase: "显示缓存", hintMeaning: "arp -a" },
   { id: "q298", tag: "命令实操", q: "查看本机路由表使用？", options: ["route print", "netstat -a", "ping", "tracert"], answer: 0, hintPhrase: "打印路由", hintMeaning: "route print" },
   { id: "q299", tag: "命令实操", q: "查看当前运行的进程列表使用？", options: ["tasklist", "taskkill", "ipconfig", "net share"], answer: 0, hintPhrase: "任务列表", hintMeaning: "tasklist" },
-  { id: "q300", tag: "命令实操", q: "ping 命令中 -l 参数的作用是？", options: ["指定数据包大小", "持续 ping", "显示路由", "只发一个包"], answer: 0, hintPhrase: "length", hintMeaning: "指定数据包大小" }
+  { id: "q300", tag: "命令实操", q: "ping 命令中 -l 参数的作用是？", options: ["指定数据包大小", "持续 ping", "显示路由", "只发一个包"], answer: 0, hintPhrase: "length", hintMeaning: "指定数据包大小" },
+  { id: "q301", tag: "网络基础", q: "曼彻斯特编码的特点是？", options: ["每位中间都有跳变", "没有跳变", "只在 0 时跳变", "只在 1 时跳变"], answer: 0, hintPhrase: "自同步时钟", hintMeaning: "每位中间跳变" },
+  { id: "q302", tag: "网络基础", q: "差分曼彻斯特编码靠什么区分 0 和 1？", options: ["中间的跳变", "起始处有无跳变", "电平高低", "脉冲宽度"], answer: 1, hintPhrase: "看位起始", hintMeaning: "位起始有无跳变" },
+  { id: "q303", tag: "网络基础", q: "非归零编码（NRZ）的主要缺点是？", options: ["无法自同步", "抗干扰差", "带宽太高", "不能表示 0"], answer: 0, hintPhrase: "缺少时钟信息", hintMeaning: "无法自同步" },
+  { id: "q304", tag: "计算机基础", q: "8GB 等于多少 MB？", options: ["8000", "8192", "1024", "10240"], answer: 1, hintPhrase: "按 1024 换算", hintMeaning: "8×1024=8192MB" },
+  { id: "q305", tag: "计算机基础", q: "2KB 等于多少 bit？", options: ["2048", "4096", "8192", "16384"], answer: 3, hintPhrase: "1B=8bit", hintMeaning: "2048×8=16384bit" },
+  { id: "q306", tag: "网络基础", q: "下列不属于接入互联网方式的是？", options: ["光纤宽带", "移动蜂窝网络", "无线局域网", "双绞线串口直连"], answer: 3, hintPhrase: "接入方式", hintMeaning: "串口直连不是上网方式" },
+  { id: "q307", tag: "网络设备", q: "早期用电话线上网时必须使用的设备是？", options: ["调制解调器", "交换机", "打印机", "扫描仪"], answer: 0, hintPhrase: "数字模拟互转", hintMeaning: "调制解调器" },
+  { id: "q308", tag: "命令实操", q: "网络不通时，排查故障最先应测试？", options: ["能否 ping 通网关", "更换显示器", "重装系统", "格式化硬盘"], answer: 0, hintPhrase: "先判断本地链路", hintMeaning: "先 ping 网关" },
+  { id: "q309", tag: "命令实操", q: "判断本机与目标主机是否连通，最常用的命令是？", options: ["ping", "netstat", "route", "tasklist"], answer: 0, hintPhrase: "ICMP 回显", hintMeaning: "ping" },
+  { id: "q310", tag: "网络协议", q: "ICMP 协议的主要用途是？", options: ["传递差错与控制消息", "传输文件", "解析域名", "分配地址"], answer: 0, hintPhrase: "ping 依赖它", hintMeaning: "差错与控制消息" },
+  { id: "q311", tag: "网络协议", q: "OSPF 属于哪一类路由协议？", options: ["链路状态", "距离矢量", "静态路由", "广播路由"], answer: 0, hintPhrase: "基于链路状态", hintMeaning: "链路状态协议" },
+  { id: "q312", tag: "网络协议", q: "RIP 协议允许的最大跳数是？", options: ["10", "15", "16", "255"], answer: 1, hintPhrase: "超过视为不可达", hintMeaning: "15 跳" },
+  { id: "q313", tag: "网络基础", q: "192.168.1.0/27 子网可分配给主机的地质数是？", options: ["14", "30", "62", "126"], answer: 1, hintPhrase: "2⁵−2", hintMeaning: "30 个" },
+  { id: "q314", tag: "网络基础", q: "把 192.168.1.0/24 均分为 4 个子网，掩码应为？", options: ["255.255.255.128", "255.255.255.192", "255.255.255.224", "255.255.255.240"], answer: 1, hintPhrase: "借 2 位", hintMeaning: "/26 即 255.255.255.192" },
+  { id: "q315", tag: "网络基础", q: "10.0.0.0/8 网段可容纳的主机数约为？", options: ["65534", "254", "16777214", "16777216"], answer: 2, hintPhrase: "2²⁴−2", hintMeaning: "约 1677 万" },
+  { id: "q316", tag: "网络设备", q: "交换机的 MAC 地址表是通过学习什么建立的？", options: ["源 MAC 地址", "目的 MAC 地址", "源 IP 地址", "目的 IP 地址"], answer: 0, hintPhrase: "自学习机制", hintMeaning: "源 MAC 地址" },
+  { id: "q317", tag: "网络设备", q: "路由器转发数据包时查找的是？", options: ["目的 IP 地址", "源 IP 地址", "源 MAC 地址", "端口号"], answer: 0, hintPhrase: "按目的网络转发", hintMeaning: "目的 IP 地址" },
+  { id: "q318", tag: "网络安全", q: "信息安全三要素 CIA 指的是？", options: ["机密性、完整性、可用性", "加密、解密、认证", "密码、密钥、证书", "备份、恢复、审计"], answer: 0, hintPhrase: "CIA 三要素", hintMeaning: "机密性完整性可用性" },
+  { id: "q319", tag: "网络基础", q: "星型拓扑结构的中心节点是？", options: ["交换机或集线器", "路由器", "服务器", "终端"], answer: 0, hintPhrase: "所有节点连中心", hintMeaning: "中心是交换机/集线器" },
+  { id: "q320", tag: "网络基础", q: "总线型拓扑的主要缺点是？", options: ["布线复杂", "总线故障会导致全网瘫痪", "成本高", "不能共享"], answer: 1, hintPhrase: "共享一条总线", hintMeaning: "总线故障全网瘫痪" },
+  { id: "q321", tag: "网络协议", q: "IP 地址 192.168.1.1 与 192.168.1.200 若掩码为 /24，则？", options: ["同一网段", "不同网段", "都是广播地址", "都是网络地址"], answer: 0, hintPhrase: "网络号相同", hintMeaning: "同一网段" },
+  { id: "q322", tag: "网络设备", q: "交换机的冲突域隔离特点是？", options: ["每个端口一个冲突域", "所有端口一个冲突域", "不隔离冲突域", "只隔离广播域"], answer: 0, hintPhrase: "端口级隔离", hintMeaning: "每端口一个冲突域" },
+  { id: "q323", tag: "网络安全", q: "网络安全的完整性指的是？", options: ["数据不被篡改", "数据不泄露", "服务不中断", "传输速度快"], answer: 0, hintPhrase: "防篡改", hintMeaning: "数据不被篡改" },
+  { id: "q324", tag: "网络安全", q: "可用性受到破坏的典型攻击是？", options: ["DDoS 攻击", "篡改网页", "窃取密码", "伪造邮件"], answer: 0, hintPhrase: "耗尽资源", hintMeaning: "DDoS 攻击" },
+  { id: "q325", tag: "命令实操", q: "在命令提示符中查看本机 DNS 服务器地址使用？", options: ["ipconfig /all", "ping", "netstat", "tracert"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" }
 ];
 /* ================= 题库 · 电工电子（广西职校高考） ================= */
 const EE_KNOWLEDGE = [
