@@ -1891,6 +1891,17 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
 .phrase-question-card .phrase-feedback{
   text-align: center; font-size: 14px; line-height: 1.5;
 }
+/* 题卡内嵌的进度条：省掉一整块卡片高度 */
+.phrase-question-card .phrase-progress-wrap{
+  display: block; width: 100%;
+  background: transparent; border: none; box-shadow: none;
+  padding: 0 0 8px; margin: 0 0 2px;
+}
+.phrase-question-card .phrase-progress-header{
+  font-size: 11px; color: #64748b; margin-bottom: 4px;
+}
+.phrase-question-card .phrase-progress-count{ font-size: 11.5px; }
+.phrase-question-card .phrase-progress-bar-outer{ height: 5px; }
 </style>
 </head>
 <body>
@@ -1982,7 +1993,7 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.30<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.31<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2025,15 +2036,15 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
     </div>
     <!-- 标签分类 -->
     <div class="tag-row" id="phraseTagRow"></div>
-    <div class="phrase-progress-wrap">
-      <div class="phrase-progress-header">
-        <span>本轮进度</span>
-        <span class="phrase-progress-count" id="phraseProgressCount">0 / 10</span>
-      </div>
-      <div class="phrase-progress-bar-outer"><div class="phrase-progress-bar-inner" id="phraseProgressBar"></div></div>
-    </div>
     <div id="phraseNormalArea">
       <div class="phrase-question-card">
+        <div class="phrase-progress-wrap">
+          <div class="phrase-progress-header">
+            <span>本轮进度</span>
+            <span class="phrase-progress-count" id="phraseProgressCount">0 / 10</span>
+          </div>
+          <div class="phrase-progress-bar-outer"><div class="phrase-progress-bar-inner" id="phraseProgressBar"></div></div>
+        </div>
         <div class="phrase-sentence" id="phraseSentence"></div>
         <div class="phrase-hint-box" id="phraseHintBox"></div>
         <div class="phrase-feedback" id="phraseFeedback"></div>
