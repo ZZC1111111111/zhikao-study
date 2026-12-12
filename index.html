@@ -1865,7 +1865,7 @@ body.subject-ee .ach-modal-close{ background: rgba(16,185,129,0.90); box-shadow:
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.13</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.14</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2459,8 +2459,6 @@ const IT_QUESTIONS = [
   { id: "q56", tag: "计算机基础", q: "断电后数据会丢失的存储器是？", options: ["ROM", "RAM", "硬盘", "U盘"], answer: 1, hintPhrase: "随机存储器", hintMeaning: "RAM 断电即失" },
   { id: "q57", tag: "计算机基础", q: "下列设备中属于输入设备的是？", options: ["显示器", "打印机", "扫描仪", "音箱"], answer: 2, hintPhrase: "把信息送进电脑", hintMeaning: "扫描仪是输入设备" },
   { id: "q58", tag: "计算机基础", q: "计算机能直接识别并执行的语言是？", options: ["机器语言", "汇编语言", "C 语言", "Python"], answer: 0, hintPhrase: "二进制指令", hintMeaning: "机器语言" },
-  { id: "q59", tag: "计算机基础", q: "Windows 中复制选中内容的快捷键是？", options: ["Ctrl+V", "Ctrl+C", "Ctrl+X", "Ctrl+Z"], answer: 1, hintPhrase: "C 即 Copy", hintMeaning: "Ctrl+C" },
-  { id: "q60", tag: "计算机基础", q: "扩展名为 .xlsx 的文件是？", options: ["Word 文档", "Excel 工作簿", "PowerPoint 演示文稿", "文本文件"], answer: 1, hintPhrase: "电子表格", hintMeaning: "Excel 工作簿" },
   { id: "q61", tag: "计算机基础", q: "计算机网络最基本的功能是？", options: ["图像处理", "数据通信与资源共享", "文字排版", "病毒查杀"], answer: 1, hintPhrase: "联网的目的", hintMeaning: "数据通信与资源共享" },
   { id: "q62", tag: "计算机基础", q: "下列关于云计算的描述，错误的是？", options: ["按需使用网络资源", "数据只能保存在本地硬盘", "具有弹性扩展能力", "可通过网络随时随地访问"], answer: 1, hintPhrase: "资源在云端", hintMeaning: "数据存放在服务商的数据中心" },
   /* 网络基础 · 再补 */
@@ -2730,7 +2728,9 @@ const IT_QUESTIONS = [
   { id: "q322", tag: "网络设备", q: "交换机的冲突域隔离特点是？", options: ["每个端口一个冲突域", "所有端口一个冲突域", "不隔离冲突域", "只隔离广播域"], answer: 0, hintPhrase: "端口级隔离", hintMeaning: "每端口一个冲突域" },
   { id: "q323", tag: "网络安全", q: "网络安全的完整性指的是？", options: ["数据不被篡改", "数据不泄露", "服务不中断", "传输速度快"], answer: 0, hintPhrase: "防篡改", hintMeaning: "数据不被篡改" },
   { id: "q324", tag: "网络安全", q: "可用性受到破坏的典型攻击是？", options: ["DDoS 攻击", "篡改网页", "窃取密码", "伪造邮件"], answer: 0, hintPhrase: "耗尽资源", hintMeaning: "DDoS 攻击" },
-  { id: "q325", tag: "命令实操", q: "在命令提示符中查看本机 DNS 服务器地址使用？", options: ["ipconfig /all", "ping", "netstat", "tracert"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" }
+  { id: "q325", tag: "命令实操", q: "在命令提示符中查看本机 DNS 服务器地址使用？", options: ["ipconfig /all", "ping", "netstat", "tracert"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" },
+  { id: "q326", tag: "网络协议", q: "网络协议的三要素是？", options: ["语法、语义、时序", "地址、端口、协议", "发送、传输、接收", "编码、调制、解调"], answer: 0, hintPhrase: "协议的基本构成", hintMeaning: "语法语义时序" },
+  { id: "q327", tag: "计算机基础", q: "二进制 1010 与 0101 进行异或运算的结果是？", options: ["1111", "0000", "1010", "0101"], answer: 0, hintPhrase: "相同为 0、不同为 1", hintMeaning: "1111" }
 ];
 /* ================= 题库 · 电工电子（广西职校高考） ================= */
 const EE_KNOWLEDGE = [
