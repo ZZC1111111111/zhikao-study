@@ -1866,20 +1866,26 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
   margin: 10px 0 0; min-height: 0; width: 100%;
   font-size: 15px; line-height: 1.6;
 }
-/* 题卡底部固定信息槽：显示提示或反馈时不撑高卡片，选项不再被挤下去 */
+/* 题卡底部固定信息槽：紧凑高度，提示/反馈不再撑高卡片 */
 .phrase-question-card{
   position: relative;
-  min-height: 232px;
-  padding-bottom: 104px;
-  justify-content: flex-start;
+  min-height: 176px;
+  padding-top: 20px;
+  padding-bottom: 56px;
+  justify-content: center;
 }
 .phrase-question-card .phrase-hint-box,
 .phrase-question-card .phrase-feedback{
-  position: absolute; left: 18px; right: 18px; bottom: 16px;
-  margin: 0; width: auto; max-height: 78px; overflow-y: auto;
+  position: absolute; left: 16px; right: 16px; bottom: 8px;
+  margin: 0; width: auto; max-height: 44px; overflow-y: auto;
 }
+.phrase-question-card .phrase-hint-box{
+  padding: 8px 12px; border-radius: 10px;
+}
+.phrase-question-card .phrase-hint-phrase{ font-size: 12.5px; margin-bottom: 2px; }
+.phrase-question-card .phrase-hint-meaning{ font-size: 12.5px; line-height: 1.45; }
 .phrase-question-card .phrase-feedback{
-  text-align: center; font-size: 15px; line-height: 1.6;
+  text-align: center; font-size: 14px; line-height: 1.5;
 }
 </style>
 </head>
@@ -1972,7 +1978,7 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.28<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.29<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
