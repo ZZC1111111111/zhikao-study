@@ -1852,6 +1852,17 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
   border-color: rgba(167,243,208,0.85);
   box-shadow: 0 6px 16px rgba(16,185,129,0.12), inset 0 1px 0 rgba(255,255,255,0.80);
 }
+/* 更新说明卡片 */
+.entry-changelog{ cursor: pointer; gap: 8px; }
+.changelog-list{ list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.changelog-item{ display: flex; gap: 8px; align-items: baseline; font-size: 11.5px; line-height: 1.5; }
+.changelog-v{ flex: 0 0 auto; font-weight: 700; color: #2563eb; font-variant-numeric: tabular-nums; }
+.changelog-d{ flex: 1; min-width: 0; color: #475569; }
+.changelog-more{ font-size: 10.5px; color: #94a3b8; text-align: right; margin-top: 2px; }
+body.dark-mode .changelog-v{ color: #93c5fd; }
+body.dark-mode .changelog-d{ color: #cbd5e1; }
+body.subject-ee .changelog-v{ color: #047857; }
+body.subject-ee.dark-mode .changelog-v{ color: #6ee7b7; }
 </style>
 </head>
 <body>
@@ -1942,8 +1953,16 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
           <div class="entry-title" id="homeLibTitle">网络技术库</div>
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
+        <div class="entry-card wide entry-changelog" id="changelogCard" onclick="toggleChangelog()">
+          <div class="entry-ach-top">
+            <span class="entry-title">更新说明</span>
+            <span class="entry-sub" id="changelogVer">v1.0.20</span>
+          </div>
+          <ul class="changelog-list" id="changelogList"></ul>
+          <div class="changelog-more" id="changelogMore">展开全部 ›</div>
+        </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.19<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.20<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2273,7 +2292,7 @@ function setThemeMode(mode){
   storage.set(THEME_KEY, themeMode);
   storage.set("darkModeEnabled", themeMode === "dark" ? "1" : "0");
   applyTheme();
-  showToast(themeMode === "auto" ? "🌗 已跟随系统外观" : (themeMode === "dark" ? "🌙 已切换黑夜模式" : "☀️ 已切换白天模式"));
+
 }
 /* 跟随系统时，系统切换深浅色实时响应 */
 if(THEME_MEDIA){
@@ -3440,6 +3459,38 @@ function updateNavIndicator(navId){
 function backToMenu(){ showPage("mainPage", "btnHome"); }
 
 /* ================= 主页统计 / 打卡 ================= */
+/* ================= 更新说明 ================= */
+const CHANGELOG = [
+  { v: "1.0.20", d: "删除外观切换提示弹窗，新增「更新说明」卡片" },
+  { v: "1.0.19", d: "术语/题目/公式速查新增关键词搜索，标签显示题量" },
+  { v: "1.0.18", d: "娱乐页卡片统一为磨砂玻璃质感" },
+  { v: "1.0.17", d: "署名补充考纲符合性说明" },
+  { v: "1.0.16", d: "「我的」页也显示顶部状态栏" },
+  { v: "1.0.15", d: "学科切换动画恢复为从右侧滑入" },
+  { v: "1.0.14", d: "按 2027 广西考纲清理超纲题，题库共 600 道" },
+  { v: "1.0.12", d: "题库扩充至 600 道（网络技术 300 / 电工电子 300）" },
+  { v: "1.0.10", d: "成就支持点击查看详情" },
+  { v: "1.0.9", d: "新增「学神」成就（10000 分）" },
+  { v: "1.0.8", d: "修复概念配对结算弹窗卡住" },
+  { v: "1.0.7", d: "切换提示改为磨砂玻璃胶囊" }
+];
+let changelogOpen = false;
+function renderChangelog(){
+  const list = document.getElementById("changelogList");
+  const more = document.getElementById("changelogMore");
+  const ver = document.getElementById("changelogVer");
+  if(!list) return;
+  if(ver) ver.textContent = "v" + CHANGELOG[0].v;
+  const shown = changelogOpen ? CHANGELOG : CHANGELOG.slice(0, 3);
+  list.innerHTML = shown.map(function(it){
+    return '<li class="changelog-item"><span class="changelog-v">v' + it.v + '</span><span class="changelog-d">' + it.d + "</span></li>";
+  }).join("");
+  if(more) more.textContent = changelogOpen ? "收起 ‹" : "展开全部 ›";
+}
+function toggleChangelog(){
+  changelogOpen = !changelogOpen;
+  renderChangelog();
+}
 function renderHomeStats(){
   const ec = document.getElementById("homeErrorCount");
   if(ec) ec.textContent = String(errorBank.length);
