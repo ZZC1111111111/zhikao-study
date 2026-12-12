@@ -1677,14 +1677,31 @@ body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
   flex: 1 1 auto; min-width: 0;
   text-align: center; font-size: 12px; font-weight: 700;
   color: #2563eb; letter-spacing: 0.2px; white-space: nowrap;
-  padding: 3px 8px; border-radius: 999px;
+  padding: 4px 10px; border-radius: 999px;
+  border: 1px solid transparent;
   opacity: 0;
   overflow: hidden; text-overflow: ellipsis;
   transform: translateZ(0);
 }
 .top-bar-msg.show{
-  background: rgba(59,130,246,0.10);
+  background: rgba(255,255,255,0.55);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  border-color: rgba(255,255,255,0.80);
+  box-shadow:
+    0 4px 14px rgba(59,130,246,0.16),
+    inset 0 1px 0 rgba(255,255,255,0.90);
   animation: msgFloatIn 1.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+}
+body.dark-mode .top-bar-msg.show{
+  background: rgba(30,41,59,0.55);
+  border-color: rgba(148,197,255,0.24);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+body.subject-ee .top-bar-msg.show{
+  background: rgba(236,253,245,0.58);
+  border-color: rgba(167,243,208,0.85);
+  box-shadow: 0 4px 14px rgba(16,185,129,0.16), inset 0 1px 0 rgba(255,255,255,0.90);
 }
 @keyframes msgFloatIn{
   0%{ opacity: 0; transform: translateX(6px); }
@@ -1779,7 +1796,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.6</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.7</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
