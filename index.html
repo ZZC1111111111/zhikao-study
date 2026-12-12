@@ -1960,6 +1960,52 @@ body.dark-mode .phrase-question-card .phrase-progress-bar-outer{
 body.subject-ee .phrase-question-card .phrase-progress-bar-inner{
   background: #10b981;
 }
+/* 题卡：进度条吸顶、提示/反馈固定底部区，题干居中，互不重叠 */
+.phrase-question-card{
+  position: relative;
+  min-height: 208px;
+  padding: 54px 20px 84px;
+  justify-content: center;
+}
+.phrase-question-card .phrase-progress-wrap{
+  position: absolute; top: 0; left: 0; right: 0;
+  width: auto; margin: 0;
+  padding: 12px 20px 11px;
+  background: rgba(255,255,255,0.30);
+  border: none;
+  border-bottom: 1px solid rgba(148,163,184,0.18);
+  box-shadow: none;
+  border-radius: 20px 20px 0 0;
+}
+.phrase-question-card .phrase-progress-bar-outer{
+  height: 5px; background: rgba(148,163,184,0.24);
+  border: none; box-shadow: none; border-radius: 999px; overflow: hidden;
+}
+.phrase-question-card .phrase-progress-bar-inner{
+  background: #3b82f6; box-shadow: none; border-radius: 999px;
+}
+.phrase-question-card .phrase-hint-box,
+.phrase-question-card .phrase-feedback{
+  position: absolute; left: 16px; right: 16px; bottom: 10px;
+  margin: 0; width: auto;
+  max-height: 78px; overflow-y: auto;
+}
+.phrase-question-card .phrase-hint-box{
+  padding: 8px 12px; border-radius: 10px;
+}
+.phrase-question-card .phrase-hint-phrase{ font-size: 12px; margin-bottom: 2px; }
+.phrase-question-card .phrase-hint-meaning{ font-size: 12px; line-height: 1.45; }
+.phrase-question-card .phrase-feedback{
+  text-align: center; font-size: 14px; line-height: 1.5;
+}
+body.dark-mode .phrase-question-card .phrase-progress-wrap{
+  background: rgba(30,41,59,0.40);
+  border-bottom-color: rgba(148,197,255,0.16);
+}
+body.dark-mode .phrase-question-card .phrase-progress-bar-outer{
+  background: rgba(148,163,184,0.18);
+}
+body.subject-ee .phrase-question-card .phrase-progress-bar-inner{ background: #10b981; }
 </style>
 </head>
 <body>
@@ -2051,7 +2097,7 @@ body.subject-ee .phrase-question-card .phrase-progress-bar-inner{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.36<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.37<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
