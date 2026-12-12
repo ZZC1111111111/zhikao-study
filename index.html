@@ -1962,7 +1962,7 @@ body.subject-ee.dark-mode .changelog-v{ color: #6ee7b7; }
           <div class="changelog-more" id="changelogMore">展开全部 ›</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.21<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.22<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -3414,7 +3414,56 @@ function openWithSlide(fn, arg){
     pageEffect = "fade";
   }
 }
-function showPage(id, navId){
+let navStack = [];
+let currentPageId = "mainPage";
+/* 侧边滑动返回 */
+function closeTopOverlay(){
+  const ids = ["achModal", "vocabModal", "matchModal"];
+  for(let i = 0; i < ids.length; i++){
+    const el = document.getElementById(ids[i]);
+    if(el && (el.classList.contains("show") || el.style.display === "flex")){
+      if(ids[i] === "achModal") closeAchDetail();
+      else if(ids[i] === "vocabModal") closeVocabModal();
+      else if(ids[i] === "matchModal") closeMatchModal();
+      return true;
+    }
+  }
+  return false;
+}
+function goBack(){
+  if(closeTopOverlay()) return;
+  const prev = navStack.pop();
+  if(!prev) return;
+  showPage(prev.id, prev.navId, true);
+}
+function bindEdgeSwipe(){
+  let startX = 0, startY = 0, tracking = false, moved = false;
+  document.addEventListener("touchstart", function(e){
+    if(e.touches.length !== 1) return;
+    const t = e.touches[0];
+    tracking = t.clientX <= 32;
+    startX = t.clientX; startY = t.clientY; moved = false;
+  }, { passive: true });
+  document.addEventListener("touchmove", function(e){
+    if(!tracking) return;
+    const t = e.touches[0];
+    if(t.clientX - startX > 12) moved = true;
+  }, { passive: true });
+  document.addEventListener("touchend", function(e){
+    if(!tracking) return;
+    tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - startX;
+    const dy = Math.abs(t.clientY - startY);
+    if(moved && dx > 70 && dy < 70) goBack();
+  }, { passive: true });
+}
+function showPage(id, navId, isBack){
+  if(!isBack && id !== currentPageId && currentPageId){
+    navStack.push({ id: currentPageId, navId: currentNavId });
+    if(navStack.length > 30) navStack.shift();
+  }
+  currentPageId = id;
   PAGES.forEach(function(p){
     const el = document.getElementById(p);
     if(!el) return;
@@ -3447,6 +3496,7 @@ function updateNavIndicator(navId){
     vs.addEventListener("input", onVocabSearch);
     vs.addEventListener("search", onVocabSearch);
   }
+  bindEdgeSwipe();
   const ind = document.getElementById("navIndicator");
   if(!ind) return;
   if(!navId){ ind.style.width = "0px"; ind.style.transform = "translateX(0px)"; return; }
@@ -3461,6 +3511,7 @@ function backToMenu(){ showPage("mainPage", "btnHome"); }
 /* ================= 主页统计 / 打卡 ================= */
 /* ================= 更新说明 ================= */
 const CHANGELOG = [
+  { v: "1.0.22", d: "支持手机从屏幕左边缘右滑返回上一页" },
   { v: "1.0.21", d: "更新说明卡片加高，修复底部导航遮挡内容" },
   { v: "1.0.20", d: "删除外观切换提示弹窗，新增「更新说明」卡片" },
   { v: "1.0.19", d: "术语/题目/公式速查新增关键词搜索，标签显示题量" },
