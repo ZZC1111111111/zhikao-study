@@ -1796,7 +1796,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.7</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.8</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -1932,7 +1932,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
       <button class="btn-outline" onclick="restartMatchGame()">重开</button>
     </div>
   </div>
-  <div class="match-game-result-modal" id="matchModal">
+  <div class="match-game-result-modal" id="matchModal" onclick="if(event.target===this) closeMatchModal()">
     <div class="match-modal-content">
       <div class="word-en">🎉恭喜通关</div>
       <div class="tip-text" id="matchModalTip"></div>
@@ -3129,6 +3129,7 @@ function showPage(id, navId){
   document.body.classList.toggle("on-vocab-list", id === "vocabListView");
   document.body.classList.toggle("in-vocab", id === "vocabTypeView" || id === "vocabListView");
   document.body.classList.toggle("in-memo", id === "cardSubView");
+  if(id !== "gameMatchView") closeMatchModal();
   updateNavIndicator(navId);
   window.scrollTo(0, 0);
 }
@@ -3694,7 +3695,14 @@ function openGameMatch(){
   showPage("gameMatchView", "btnRead");
   initMatchGame();
 }
-function backGameHome(){ showPage("readView", "btnRead"); }
+function closeMatchModal(){
+  const modal = document.getElementById("matchModal");
+  if(modal) modal.style.display = "none";
+}
+function backGameHome(){
+  closeMatchModal();
+  showPage("readView", "btnRead");
+}
 function initMatchGame(){
   const modal = document.getElementById("matchModal");
   if(modal) modal.style.display = "none";
