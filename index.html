@@ -2009,6 +2009,30 @@ body.subject-ee.dark-mode .top-bar-msg.show{
   box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
   color: #6ee7b7;
 }
+/* 我的页：知识闯关题量设置 */
+.daily-card{ padding: 14px 16px; }
+.daily-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.daily-label{ font-size:13.5px; font-weight:700; color:#0f172a; }
+.daily-sub{ font-size:11px; color:#94a3b8; margin-top:6px; }
+.daily-stepper{ display:flex; align-items:center; gap:8px; }
+.daily-btn{
+  width:32px; height:32px; border-radius:10px; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.45);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+  color:#1d4ed8; font-size:17px; font-weight:700; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.70), 0 4px 12px rgba(59,130,246,0.10);
+}
+.daily-btn:active{ transform: scale(0.94); }
+.daily-val{ min-width:36px; text-align:center; font-size:16px; font-weight:800; color:#1d4ed8; }
+body.dark-mode .daily-label{ color:#e2e8f0; }
+body.dark-mode .daily-btn{ background: rgba(255,255,255,0.10); border-color: rgba(148,197,255,0.24); color:#93c5fd; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
+body.dark-mode .daily-val{ color:#93c5fd; }
+body.subject-ee .daily-btn{ border-color: rgba(167,243,208,0.85); color:#047857; }
+body.subject-ee .daily-val{ color:#047857; }
+body.subject-ee.dark-mode .daily-val{ color:#6ee7b7; }
 </style>
 </head>
 <body>
@@ -2100,7 +2124,7 @@ body.subject-ee.dark-mode .top-bar-msg.show{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.44<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.45<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2309,6 +2333,17 @@ body.subject-ee.dark-mode .top-bar-msg.show{
           <button type="button" class="theme-seg-btn" id="themeSeg-auto" onclick="setThemeMode('auto')">系统</button>
         </div>
       </div>
+    </div>
+    <div class="profile-card daily-card">
+      <div class="daily-row">
+        <span class="daily-label">🎯 知识闯关 · 全部题数</span>
+        <div class="daily-stepper">
+          <button type="button" class="daily-btn" onclick="changeDailyCount(-5)">−</button>
+          <b class="daily-val" id="dailyCountVal">10</b>
+          <button type="button" class="daily-btn" onclick="changeDailyCount(5)">+</button>
+        </div>
+      </div>
+      <div class="daily-sub" id="dailyCountTip">点「全部」标签时按这个数量随机抽题</div>
     </div>
     <div class="calendar-card">
       <div class="calendar-header">
@@ -4515,6 +4550,24 @@ function renderQuestionTotals(){
   if(num) num.textContent = String(it + ee);
   if(sub) sub.textContent = "网络技术 " + it + " 道 · 电工电子 " + ee + " 道";
 }
+function changeDailyCount(delta){
+  let v = dailyCount + delta;
+  if(v < 5) v = 5;
+  if(v > 100) v = 100;
+  dailyCount = v;
+  storage.set("dailyCount", String(v));
+  renderDailyCount();
+  /* 还没开始答题时立即按新题量重开一轮 */
+  if(currentPageId === "phrasePracticeView" && phraseRound.active && phraseRound.answered === 0){
+    startPhraseRound();
+  }
+}
+function renderDailyCount(){
+  const el = document.getElementById("dailyCountVal");
+  if(el) el.textContent = String(dailyCount);
+  const cnt = document.getElementById("phraseProgressCount");
+  if(cnt && phraseRound.active) cnt.textContent = "0 / " + dailyCount;
+}
 function openProfileView(){
   showPage("profileView", "btnProfile");
   renderHomeStats();
@@ -4523,6 +4576,7 @@ function openProfileView(){
   renderAchievements();
   renderQuestionTotals();
   updateCountdown();
+  renderDailyCount();
 }
 
 /* ================= 数据管理 ================= */
