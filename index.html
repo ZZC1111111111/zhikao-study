@@ -1111,7 +1111,7 @@ body.slide-in .container{
 }
 body.chrome-swap .top-logo,
 body.chrome-swap .top-toggle{
-  animation: none;
+  animation: chromeSwap 0.36s cubic-bezier(0.22,1,0.36,1) both;
 }
 @media (prefers-reduced-motion: reduce){
   body::before,
@@ -1683,28 +1683,20 @@ body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
   transform: translateZ(0);
 }
 .top-bar-msg.show{
-  animation: msgFloatIn 1.8s cubic-bezier(0.22,1,0.36,1) 0.16s both;
+  background: rgba(59,130,246,0.10);
+  animation: msgFloatIn 1.8s cubic-bezier(0.22,1,0.36,1) 0.2s both;
 }
 @keyframes msgFloatIn{
-  0%{ opacity: 0; transform: translateX(38px);
-      background: rgba(59,130,246,0); }
-  22%{ opacity: 1; transform: translateX(0);
-      background: rgba(59,130,246,0.11); }
-  76%{ opacity: 1; transform: translateX(0);
-      background: rgba(59,130,246,0.11); }
-  100%{ opacity: 0; transform: translateX(-22px);
-      background: rgba(59,130,246,0); }
+  0%{ opacity: 0; transform: translateX(6px); }
+  20%{ opacity: 1; transform: translateX(0); }
+  78%{ opacity: 1; transform: translateX(0); }
+  100%{ opacity: 0; transform: translateX(-6px); }
 }
-body.subject-ee .top-bar-msg.show{ animation-name: msgFloatInEe; }
-@keyframes msgFloatInEe{
-  0%{ opacity: 0; transform: translateX(38px);
-      background: rgba(16,185,129,0); }
-  22%{ opacity: 1; transform: translateX(0);
-      background: rgba(16,185,129,0.13); }
-  76%{ opacity: 1; transform: translateX(0);
-      background: rgba(16,185,129,0.13); }
-  100%{ opacity: 0; transform: translateX(-22px);
-      background: rgba(16,185,129,0); }
+@keyframes msgFloatIn{
+  0%{ opacity: 0; transform: translateX(6px); }
+  20%{ opacity: 1; transform: translateX(0); }
+  78%{ opacity: 1; transform: translateX(0); }
+  100%{ opacity: 0; transform: translateX(-6px); }
 }
 body.dark-mode .top-bar-msg{ color: #93c5fd; }
 body.subject-ee .top-bar-msg{ color: #047857; }
@@ -1787,7 +1779,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.5</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.6</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
