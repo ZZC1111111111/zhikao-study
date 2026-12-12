@@ -1814,6 +1814,44 @@ body.subject-ee:not(.dark-mode) .match-card{
   border-color: rgba(167,243,208,0.85);
   box-shadow: 0 8px 22px rgba(16,185,129,0.14), inset 0 1px 0 rgba(255,255,255,0.80);
 }
+/* 词库搜索框 */
+.vocab-search-wrap{
+  position: relative; display: flex; align-items: center; gap: 8px;
+  margin: 4px 0 10px; padding: 0 12px;
+  height: 42px; border-radius: 14px;
+  background: rgba(255,255,255,0.56);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255,255,255,0.80);
+  box-shadow: 0 6px 16px rgba(59,130,246,0.12), inset 0 1px 0 rgba(255,255,255,0.80);
+}
+.vocab-search-icon{ font-size: 14px; opacity: 0.7; }
+.vocab-search{
+  flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+  font-size: 14px; color: #0f172a; padding: 0;
+}
+.vocab-search::placeholder{ color: #94a3b8; }
+.vocab-search-clear{
+  display: none; border: none; background: rgba(148,163,184,0.22);
+  color: #64748b; width: 20px; height: 20px; border-radius: 50%;
+  font-size: 11px; line-height: 1; cursor: pointer; flex-shrink: 0;
+}
+.tag-count{
+  margin-left: 4px; font-size: 10px; font-weight: 700;
+  color: #94a3b8; opacity: 0.9;
+}
+.tag.active .tag-count{ color: rgba(255,255,255,0.85); }
+body.dark-mode .vocab-search-wrap{
+  background: rgba(30,41,59,0.55);
+  border-color: rgba(148,197,255,0.18);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+}
+body.dark-mode .vocab-search{ color: #e2e8f0; }
+body.subject-ee:not(.dark-mode) .vocab-search-wrap{
+  background: rgba(255,255,255,0.56);
+  border-color: rgba(167,243,208,0.85);
+  box-shadow: 0 6px 16px rgba(16,185,129,0.12), inset 0 1px 0 rgba(255,255,255,0.80);
+}
 </style>
 </head>
 <body>
@@ -1905,7 +1943,7 @@ body.subject-ee:not(.dark-mode) .match-card{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.18<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.19<span class="credit-note">题库、考点均符合《广西高中职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -1930,6 +1968,11 @@ body.subject-ee:not(.dark-mode) .match-card{
   <div id="vocabListView" class="page-pad">
     <div class="today-sub-header">
       <div class="today-title" id="vocabListTitle">术语速查</div>
+    </div>
+    <div class="vocab-search-wrap">
+      <span class="vocab-search-icon">🔍</span>
+      <input type="search" class="vocab-search" id="vocabSearch" placeholder="输入关键词搜索，如 IP、子网、变压器" autocomplete="off">
+      <button type="button" class="vocab-search-clear" id="vocabSearchClear" onclick="clearVocabSearch()" aria-label="清空">✕</button>
     </div>
     <div class="tag-row" id="vocabTagRow"></div>
     <div class="vocab-list-meta" id="vocabListMeta"></div>
@@ -3380,6 +3423,11 @@ function showPage(id, navId){
   window.scrollTo(0, 0);
 }
 function updateNavIndicator(navId){
+  const vs = document.getElementById("vocabSearch");
+  if(vs){
+    vs.addEventListener("input", onVocabSearch);
+    vs.addEventListener("search", onVocabSearch);
+  }
   const ind = document.getElementById("navIndicator");
   if(!ind) return;
   if(!navId){ ind.style.width = "0px"; ind.style.transform = "translateX(0px)"; return; }
@@ -3810,10 +3858,14 @@ function gradeWord(g){
 /* ================= 信息技术库（术语 / 题库） ================= */
 let vocabType = "word";
 let vocabFilter = "all";
+let vocabQuery = "";
 function openVocabTypeView(){ showPage("vocabTypeView", ""); }
 function openVocabList(type){
   vocabType = type;
   vocabFilter = "all";
+  vocabQuery = "";
+  const si = document.getElementById("vocabSearch");
+  if(si) si.value = "";
   showPage("vocabListView", "");
   const title = document.getElementById("vocabListTitle");
   const titles = { word: "术语速查", phrase: "题目速查", formula: "公式速查" };
@@ -3827,6 +3879,21 @@ function vocabSource(){
   if(vocabType === "formula") return EE_FORMULAS;
   return phraseQuestions;
 }
+function onVocabSearch(){
+  const el = document.getElementById("vocabSearch");
+  vocabQuery = el ? el.value : "";
+  renderVocabList();
+  const clearBtn = document.getElementById("vocabSearchClear");
+  if(clearBtn) clearBtn.style.display = vocabQuery ? "block" : "none";
+}
+function clearVocabSearch(){
+  vocabQuery = "";
+  const el = document.getElementById("vocabSearch");
+  if(el) el.value = "";
+  const clearBtn = document.getElementById("vocabSearchClear");
+  if(clearBtn) clearBtn.style.display = "none";
+  renderVocabList();
+}
 function buildVocabTags(){
   const row = document.getElementById("vocabTagRow");
   if(!row) return;
@@ -3839,7 +3906,11 @@ function buildVocabTags(){
   });
   row.innerHTML = cats.map(function(c){
     const val = (c === "全部") ? "all" : c;
-    return '<button type="button" class="tag' + (vocabFilter === val ? " active" : "") + '" data-vtag="' + val + '">' + c + "</button>";
+    const n = (c === "全部") ? source.length : source.filter(function(item){
+      return isPhrase ? item.tag === c : item.type.indexOf(c) !== -1;
+    }).length;
+    return '<button type="button" class="tag' + (vocabFilter === val ? " active" : "") + '" data-vtag="' + val + '">' + c +
+      '<span class="tag-count">' + n + "</span></button>";
   }).join("");
 }
 function renderVocabList(){
@@ -3849,13 +3920,22 @@ function renderVocabList(){
   const isPhrase = vocabType === "phrase";
   const isFormula = vocabType === "formula";
   const source = vocabSource();
+  const kw = String(vocabQuery || "").trim().toLowerCase();
   const list = source.filter(function(item){
-    if(vocabFilter === "all") return true;
-    return isPhrase ? item.tag === vocabFilter : item.type.indexOf(vocabFilter) !== -1;
+    const tagOk = (vocabFilter === "all") ? true : (isPhrase ? item.tag === vocabFilter : item.type.indexOf(vocabFilter) !== -1);
+    if(!tagOk) return false;
+    if(!kw) return true;
+    const hay = [
+      item.term, item.desc, item.q, (item.options || []).join(" "),
+      item.name, item.expr, item.note, (item.type || []).join(" "), item.tag
+    ].join(" ").toLowerCase();
+    return hay.indexOf(kw) !== -1;
   });
   if(meta){
     const unit = isPhrase ? " 道题" : (isFormula ? " 条公式" : " 条术语");
-    meta.textContent = "共 " + list.length + unit + (vocabFilter === "all" ? "" : " · " + vocabFilter);
+    meta.textContent = "共 " + list.length + unit +
+      (vocabFilter === "all" ? "" : " · " + vocabFilter) +
+      (kw ? " · 关键词「" + vocabQuery.trim() + "」" : "");
   }
   if(list.length === 0){
     const empty = isPhrase ? "该分类下暂无题目" : (isFormula ? "该分类下暂无公式" : "该分类下暂无术语");
