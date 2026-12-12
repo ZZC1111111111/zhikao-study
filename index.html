@@ -1796,7 +1796,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.8</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.9</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -3922,7 +3922,8 @@ function achievementList(){
     { icon: "🧹", name: "错题克星", value: achStats.clearedErrors, goal: 5, unit: "题" },
     { icon: "🧠", name: "记忆大师", value: mastered, goal: 30, unit: "条" },
     { icon: "🎮", name: "配对高手", value: achStats.matchWins, goal: 5, unit: "次" },
-    { icon: "📚", name: "双科通吃", value: both, goal: 2, unit: "科" }
+    { icon: "📚", name: "双科通吃", value: both, goal: 2, unit: "科" },
+    { icon: "👑", name: "学神", value: Math.floor(achStats.answered / 2), goal: 10000, unit: "分" }
   ];
 }
 function renderAchievements(){
