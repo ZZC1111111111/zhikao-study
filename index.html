@@ -464,12 +464,21 @@ body.dark-mode .phrase-progress-wrap{
 body.dark-mode .phrase-hint-btn{ background:#1e3a8a; border-color:#3b82f6; color:#bfdbfe; }
 .phrase-hint-btn:active{ background:#dbeafe; }
 .phrase-hint-box{
-  background:#f8fafc; border:1.5px solid #bfdbfe; border-radius:12px;
-  padding:12px 14px; text-align:center; margin-bottom:10px;
+  width:100%; margin-top:14px; margin-bottom:0;
+  background: rgba(239,246,255,0.85); border:1px solid rgba(147,197,253,0.75);
+  border-radius:12px; padding:12px 14px; text-align:left;
   display:none; animation: hintFadeIn 0.25s ease;
 }
+body.dark-mode .phrase-hint-box{
+  background: rgba(15,23,42,0.55);
+  border-color: rgba(96,165,250,0.55);
+}
+body.subject-ee:not(.dark-mode) .phrase-hint-box{
+  background: rgba(236,253,245,0.85);
+  border-color: rgba(167,243,208,0.8);
+}
 .phrase-hint-box.show{ display:block; }
-.phrase-hint-phrase{ font-size:14px; color:#64748b; font-weight:600; margin-bottom:4px; }
+.phrase-hint-phrase{ font-size:14px; color:#475569; font-weight:700; margin-bottom:6px; }
 .phrase-hint-meaning{ font-size:16px; color:#1e40af; font-weight:800; }
 /* 词库总览界面 */
 .vocab-type-btns{ display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
@@ -1943,7 +1952,7 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.24<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.25<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -1996,13 +2005,13 @@ body.subject-ee:not(.dark-mode) .vocab-search-wrap{
     <div id="phraseNormalArea">
       <div class="phrase-question-card">
         <div class="phrase-sentence" id="phraseSentence"></div>
+        <div class="phrase-hint-box" id="phraseHintBox"></div>
       </div>
       <div class="phrase-options" id="phraseOptions"></div>
       <div class="phrase-hint-row">
         <button class="phrase-hint-btn" onclick="showPhraseHint()">💡 提示</button>
         <button class="phrase-skip-btn" id="phraseSkipBtn" onclick="skipPhrase()">跳过</button>
       </div>
-      <div class="phrase-hint-box" id="phraseHintBox"></div>
       <div class="phrase-feedback" id="phraseFeedback"></div>
     </div>
     <div id="phraseScoreArea" style="display:none;">
