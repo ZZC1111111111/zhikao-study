@@ -9,6 +9,11 @@
 html{ overflow-x: hidden; overflow-x: clip; scrollbar-gutter: stable; }
 
 *{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,system-ui}
+/* 禁止双击放大：单指滑动与双指缩放仍然可用 */
+html, body{ touch-action: manipulation; }
+button, .tag, .nav-btn, .entry-card, .phrase-option, .vocab-item,
+.ach-item, .back-btn, .fab-back, .top-toggle, .theme-seg-btn,
+.phrase-skip-btn, .data-btn{ touch-action: manipulation; }
 *{ -webkit-tap-highlight-color: transparent; }
 html, body {
   -webkit-text-size-adjust: 100%;
@@ -2015,6 +2020,12 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
 </div>
 <div class="toast-tip" id="toastTip"></div>
 <script>
+/* ================= 防误触缩放 ================= */
+document.addEventListener("dblclick", function(e){
+  if(e.target && e.target.closest && e.target.closest("input, textarea")) return;
+  e.preventDefault();
+}, { passive: false });
+
 /* ================= 工具 ================= */
 const storage = {
   get(key, fallback){
