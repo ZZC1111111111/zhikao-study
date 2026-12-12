@@ -1845,11 +1845,6 @@ body.subject-ee:not(.dark-mode) .match-card{
   color: #64748b; width: 20px; height: 20px; border-radius: 50%;
   font-size: 11px; line-height: 1; cursor: pointer; flex-shrink: 0;
 }
-.tag-count{
-  margin-left: 4px; font-size: 10px; font-weight: 700;
-  color: #94a3b8; opacity: 0.9;
-}
-.tag.active .tag-count{ color: rgba(255,255,255,0.85); }
 body.dark-mode .vocab-search-wrap{
   background: rgba(30,41,59,0.55);
   border-color: rgba(148,197,255,0.18);
@@ -2106,7 +2101,7 @@ body.subject-ee.dark-mode .top-bar-msg.show{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.40<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.41<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -4119,11 +4114,7 @@ function buildVocabTags(){
   });
   row.innerHTML = cats.map(function(c){
     const val = (c === "全部") ? "all" : c;
-    const n = (c === "全部") ? source.length : source.filter(function(item){
-      return isPhrase ? item.tag === c : item.type.indexOf(c) !== -1;
-    }).length;
-    return '<button type="button" class="tag' + (vocabFilter === val ? " active" : "") + '" data-vtag="' + val + '">' + c +
-      '<span class="tag-count">' + n + "</span></button>";
+    return '<button type="button" class="tag' + (vocabFilter === val ? " active" : "") + '" data-vtag="' + val + '">' + c + "</button>";
   }).join("");
 }
 function renderVocabList(){
