@@ -23,7 +23,7 @@ html, body {
 body{
   margin:0;
   min-height:100vh;
-  background: linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);
+  background: #eef8ff;
   padding-top: 14px;
   padding-bottom: calc(100px + env(safe-area-inset-bottom));
   transition: background 0.3s ease, color 0.3s ease;
@@ -155,8 +155,6 @@ body.dark-mode .empty-tip{ color:#64748b; }
 /* 页面显隐 */
 #mainPage, #cardSubView, #readView, #errorView, #profileView, #gameMatchView, #phrasePracticeView, #vocabTypeView, #vocabListView {
   display: none;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
 }
 #cardSubView, #readView, #errorView, #profileView, #gameMatchView, #phrasePracticeView, #vocabTypeView, #vocabListView {
   padding-bottom: 90px !important;
@@ -1094,32 +1092,26 @@ body.dark-mode::after{ background: linear-gradient(135deg,#04140f 0%,#0b2b22 100
 body.subject-ee::after{ opacity: 1; }
 /* ============ 学科切换：只有内容滑动，导航/状态栏/背景固定 ============ */
 @keyframes appSlideOut{
-  from{ opacity: 1; transform: translateX(0); }
-  to{ opacity: 0; transform: translateX(-8%); }
+  from{ opacity: 1; }
+  to{ opacity: 0; }
 }
 @keyframes appSlideIn{
-  from{ opacity: 0; transform: translateX(8%); }
-  to{ opacity: 1; transform: translateX(0); }
+  from{ opacity: 0; }
+  to{ opacity: 1; }
 }
 @keyframes chromeSwap{
   from{ opacity: 0; transform: translateX(6px); }
   to{ opacity: 1; transform: translateX(0); }
 }
 body.slide-out .container{
-  animation: appSlideOut 0.20s cubic-bezier(0.4,0,0.2,1) forwards;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  animation: appSlideOut 0.18s ease forwards;
 }
 body.slide-in .container{
-  animation: appSlideIn 0.30s cubic-bezier(0.22,1,0.36,1) forwards;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  animation: appSlideIn 0.26s ease forwards;
 }
 body.chrome-swap .top-logo,
 body.chrome-swap .top-toggle{
-  animation: chromeSwap 0.36s cubic-bezier(0.22,1,0.36,1) both;
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce){
   body::before,
@@ -1688,30 +1680,30 @@ body.subject-ee.dark-mode .phrase-skip-btn{ color:#a7f3d0; }
   padding: 3px 8px; border-radius: 999px;
   opacity: 0;
   overflow: hidden; text-overflow: ellipsis;
-  will-change: opacity, transform;
+  transform: translateZ(0);
 }
 .top-bar-msg.show{
   animation: msgFloatIn 1.8s cubic-bezier(0.22,1,0.36,1) 0.16s both;
 }
 @keyframes msgFloatIn{
-  0%{ opacity: 0; transform: translateX(42px); filter: blur(6px);
+  0%{ opacity: 0; transform: translateX(38px);
       background: rgba(59,130,246,0); }
-  22%{ opacity: 1; transform: translateX(0); filter: blur(0);
-      background: rgba(59,130,246,0.12); }
-  76%{ opacity: 1; transform: translateX(0); filter: blur(0);
-      background: rgba(59,130,246,0.10); }
-  100%{ opacity: 0; transform: translateX(-26px); filter: blur(5px);
+  22%{ opacity: 1; transform: translateX(0);
+      background: rgba(59,130,246,0.11); }
+  76%{ opacity: 1; transform: translateX(0);
+      background: rgba(59,130,246,0.11); }
+  100%{ opacity: 0; transform: translateX(-22px);
       background: rgba(59,130,246,0); }
 }
 body.subject-ee .top-bar-msg.show{ animation-name: msgFloatInEe; }
 @keyframes msgFloatInEe{
-  0%{ opacity: 0; transform: translateX(42px); filter: blur(6px);
+  0%{ opacity: 0; transform: translateX(38px);
       background: rgba(16,185,129,0); }
-  22%{ opacity: 1; transform: translateX(0); filter: blur(0);
-      background: rgba(16,185,129,0.14); }
-  76%{ opacity: 1; transform: translateX(0); filter: blur(0);
-      background: rgba(16,185,129,0.12); }
-  100%{ opacity: 0; transform: translateX(-26px); filter: blur(5px);
+  22%{ opacity: 1; transform: translateX(0);
+      background: rgba(16,185,129,0.13); }
+  76%{ opacity: 1; transform: translateX(0);
+      background: rgba(16,185,129,0.13); }
+  100%{ opacity: 0; transform: translateX(-22px);
       background: rgba(16,185,129,0); }
 }
 body.dark-mode .top-bar-msg{ color: #93c5fd; }
@@ -1795,7 +1787,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.3</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.5</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
