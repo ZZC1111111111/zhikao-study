@@ -1092,22 +1092,22 @@ body.dark-mode::after{ background: linear-gradient(135deg,#04140f 0%,#0b2b22 100
 body.subject-ee::after{ opacity: 1; }
 /* ============ 学科切换：只有内容滑动，导航/状态栏/背景固定 ============ */
 @keyframes appSlideOut{
-  from{ opacity: 1; }
-  to{ opacity: 0; }
+  from{ opacity: 1; transform: translateX(0); }
+  to{ opacity: 0; transform: translateX(-8%); }
 }
 @keyframes appSlideIn{
-  from{ opacity: 0; }
-  to{ opacity: 1; }
+  from{ opacity: 0; transform: translateX(8%); }
+  to{ opacity: 1; transform: translateX(0); }
 }
 @keyframes chromeSwap{
   from{ opacity: 0; transform: translateX(6px); }
   to{ opacity: 1; transform: translateX(0); }
 }
 body.slide-out .container{
-  animation: appSlideOut 0.18s ease forwards;
+  animation: appSlideOut 0.20s cubic-bezier(0.4,0,0.2,1) forwards;
 }
 body.slide-in .container{
-  animation: appSlideIn 0.26s ease forwards;
+  animation: appSlideIn 0.34s cubic-bezier(0.22,1,0.36,1) forwards;
 }
 body.chrome-swap .top-logo,
 body.chrome-swap .top-toggle{
@@ -1865,7 +1865,7 @@ body.subject-ee .ach-modal-close{ background: rgba(16,185,129,0.90); box-shadow:
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.14</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.15</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
