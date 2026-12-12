@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>职教高考信息技术 · 淡蓝科技版</title>
+<title>职教高考网络技术 · 淡蓝科技版</title>
 <style>
 /* 根元素：避免切换学科时出现横向滚动条与滚动条宽度跳变 */
 html{ overflow-x: hidden; overflow-x: clip; scrollbar-gutter: stable; }
@@ -1706,9 +1706,9 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
 <!-- 顶部玻璃状态栏 -->
 <div class="top-bar">
   <div class="top-bar-inner">
-    <div class="top-logo" aria-label="信息技术">
+    <div class="top-logo" aria-label="网络技术">
       <span class="top-logo-mark">信</span>
-      <span class="top-logo-text">信息技术</span>
+      <span class="top-logo-text">网络技术</span>
     </div>
     <span class="top-bar-msg" id="topBarMsg" aria-live="polite"></span>
     <button type="button" class="top-toggle" id="topSubjectBtn" onclick="toggleSubject()" aria-label="切换到电工电子">
@@ -1738,7 +1738,7 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
       <!-- 刷题任务卡片 -->
       <div class="countdown-card">
         <div class="countdown-top">
-          <div class="main-title">信息<br><span class="title-indent">技术</span></div>
+          <div class="main-title">网络<br><span class="title-indent">技术</span></div>
           <div class="checkin-inline" id="homeCheckinCard" onclick="doCheckIn()">
             <div class="checkin-inline-title">
               <span>📅 每日打卡</span>
@@ -1774,18 +1774,18 @@ body.subject-ee.dark-mode .top-bar-msg{ color: #6ee7b7; }
           <div class="entry-sub">卡片过一遍</div>
         </div>
         <div class="entry-card wide" onclick="openWithSlide(openVocabTypeView)">
-          <div class="entry-title" id="homeLibTitle">信息技术库</div>
+          <div class="entry-title" id="homeLibTitle">网络技术库</div>
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作</div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.0</div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
   <div id="vocabTypeView" class="page-pad">
     <div class="today-sub-header">
       <div class="today-back-wrap"><button class="back-btn" onclick="backToMenu()">← 返回</button></div>
-      <div class="today-title">信息技术库</div>
+      <div class="today-title">网络技术库</div>
     </div>
     <div class="vocab-type-btns">
       <div class="vocab-type-btn" id="vocabFormulaBtn" onclick="openWithSlide(openVocabList, 'formula')">
@@ -2119,10 +2119,10 @@ const SUBJECT_KEY = "subjectMode";
 let subjectMode = storage.get(SUBJECT_KEY, "it") === "ee" ? "ee" : "it";
 const SUBJECT_META = {
   it: {
-    titleHTML: '信息<br><span class="title-indent">技术</span>',
-    logoMark: "信",
-    logoText: "信息技术",
-    libTitle: "信息技术库",
+    titleHTML: '网络<br><span class="title-indent">技术</span>',
+    logoMark: "网",
+    logoText: "网络技术",
+    libTitle: "网络技术库",
     switchIcon: "⚡",
     switchText: "电工",
     switchLabel: "切换到电工电子"
@@ -2133,8 +2133,8 @@ const SUBJECT_META = {
     logoText: "电工电子",
     libTitle: "电工电子库",
     switchIcon: "💻",
-    switchText: "信息",
-    switchLabel: "切换到信息技术"
+    switchText: "网络",
+    switchLabel: "切换到网络技术"
   }
 };
 function applySubject(){
@@ -2194,7 +2194,7 @@ function toggleSubject(){
   const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(reduced) applySubject();
   else slideSwap(applySubject);
-  flashSubjectMsg(subjectMode === "ee" ? "已切换到电工电子" : "已切换到信息技术");
+  flashSubjectMsg(subjectMode === "ee" ? "已切换到电工电子" : "已切换到网络技术");
 }
 
 /* ================= 倒计时 ================= */
@@ -3921,7 +3921,7 @@ function renderQuestionTotals(){
   const it = IT_QUESTIONS.length;
   const ee = EE_QUESTIONS.length;
   if(num) num.textContent = String(it + ee);
-  if(sub) sub.textContent = "信息技术 " + it + " 道 · 电工电子 " + ee + " 道";
+  if(sub) sub.textContent = "网络技术 " + it + " 道 · 电工电子 " + ee + " 道";
 }
 function openProfileView(){
   showPage("profileView", "btnProfile");
