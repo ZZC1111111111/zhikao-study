@@ -63,9 +63,9 @@ keytool -genkeypair -v \
   --ks "$BUILD/zhikao.jks" \
   --ks-pass pass:zhikao123 \
   --key-pass pass:zhikao123 \
-  --out "$OUT/职教刷题-v2.0.3.apk" \
+  --out "$OUT/职教刷题-v2.0.4.apk" \
   aligned.apk
 
 echo "== 结果 =="
 ls -lh "$OUT"
-"$BT/apksigner" verify --print-certs "$OUT/职教刷题-v2.0.3.apk" | head -5
+"$BT/apksigner" verify --print-certs "$OUT/职教刷题-v2.0.4.apk" | head -5
