@@ -2113,6 +2113,12 @@ body.subject-ee .boot-dots i{ background: #34d399; }
 .tag-sm{
   font-size: 11.5px; padding: 5px 10px; border-radius: 999px;
 }
+/* 判断题选项 */
+.phrase-options.judge-mode{ gap: 12px; }
+.phrase-option.judge-option{
+  justify-content: center; font-size: 17px; font-weight: 800;
+  padding: 20px 10px; letter-spacing: 2px;
+}
 </style>
 </head>
 <body>
@@ -2211,7 +2217,7 @@ body.subject-ee .boot-dots i{ background: #34d399; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.58<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.59<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -3128,9 +3134,9 @@ const IT_QUESTIONS = [
   { id: "q325", tag: "命令实操", sub: "连通性测试", q: "在命令提示符中查看本机 DNS 服务器地址使用？", options: ["ipconfig /all", "ping", "netstat", "tracert"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" },
   { id: "q326", tag: "网络协议", sub: "传输层协议", q: "网络协议的三要素是？", options: ["语法、语义、时序", "地址、端口、协议", "发送、传输、接收", "编码、调制、解调"], answer: 0, hintPhrase: "协议的基本构成", hintMeaning: "语法语义时序" },
   { id: "q327", tag: "计算机基础", sub: "进制转换", q: "二进制 1010 与 0101 进行异或运算的结果是？", options: ["1111", "0000", "1010", "0101"], answer: 0, hintPhrase: "相同为 0、不同为 1", hintMeaning: "1111" },
-  { id: "q328", tag: "网络基础", sub: "分层模型", q: "OSI 参考模型共有几层？", options: ["4 层", "5 层", "6 层", "7 层"], answer: 3, hintPhrase: "七层模型", hintMeaning: "7 层" },
-  { id: "q329", tag: "网络基础", sub: "分层模型", q: "TCP/IP 四层模型中，与 OSI 的传输层对应的是？", options: ["网络接口层", "网际层", "传输层", "应用层"], answer: 2, hintPhrase: "端到端", hintMeaning: "传输层" },
-  { id: "q330", tag: "网络基础", sub: "分层模型", q: "物理层传输的数据单位是？", options: ["比特", "帧", "分组", "报文"], answer: 0, hintPhrase: "最底层", hintMeaning: "比特" },
+  { id: "q328", tag: "网络基础", sub: "分层模型", type: "judge", q: "OSI 参考模型共有 5 层。", options: ["正确", "错误"], answer: 1, hintPhrase: "七层结构", hintMeaning: "OSI 是七层模型" },
+  { id: "q329", tag: "网络基础", sub: "分层模型", type: "judge", q: "TCP/IP 四层模型中的传输层，与 OSI 的传输层相对应。", options: ["正确", "错误"], answer: 0, hintPhrase: "层层对应", hintMeaning: "两者传输层职责一致" },
+  { id: "q330", tag: "网络基础", sub: "分层模型", type: "judge", q: "物理层传输的数据单位是帧。", options: ["正确", "错误"], answer: 1, hintPhrase: "最底层传比特", hintMeaning: "物理层传比特，帧在数据链路层" },
   { id: "q331", tag: "网络基础", sub: "分层模型", q: "数据链路层传输的数据单位是？", options: ["比特", "帧", "分组", "报文"], answer: 1, hintPhrase: "封装成帧", hintMeaning: "帧" },
   { id: "q332", tag: "网络基础", sub: "分层模型", q: "网络层传输的数据单位是？", options: ["比特", "帧", "分组", "报文"], answer: 2, hintPhrase: "IP 分组", hintMeaning: "分组" },
   { id: "q333", tag: "网络基础", sub: "分层模型", q: "OSI 中负责数据压缩与加密的是？", options: ["表示层", "会话层", "应用层", "传输层"], answer: 0, hintPhrase: "翻译与加密", hintMeaning: "表示层" },
@@ -3138,47 +3144,47 @@ const IT_QUESTIONS = [
   { id: "q335", tag: "网络基础", sub: "分层模型", q: "TCP/IP 模型中网际层的主要协议是？", options: ["IP", "TCP", "HTTP", "FTP"], answer: 0, hintPhrase: "网际协议", hintMeaning: "IP" },
   { id: "q336", tag: "网络基础", sub: "分层模型", q: "分层模型的主要好处是？", options: ["提高网速", "各层独立、便于标准化", "减少设备", "节省地址"], answer: 1, hintPhrase: "分工解耦", hintMeaning: "各层独立便于标准化" },
   { id: "q337", tag: "网络基础", sub: "分层模型", q: "TCP/IP 模型的应用层对应 OSI 的哪几层？", options: ["物理层和数据链路层", "网络层和传输层", "会话层、表示层和应用层", "仅应用层"], answer: 2, hintPhrase: "三层合并", hintMeaning: "会话、表示、应用层" },
-  { id: "q338", tag: "网络基础", sub: "IP与子网", q: "IPv4 地址的长度是？", options: ["16 位", "32 位", "64 位", "128 位"], answer: 1, hintPhrase: "四个字节", hintMeaning: "32 位" },
-  { id: "q339", tag: "网络基础", sub: "IP与子网", q: "IPv6 地址的长度是？", options: ["32 位", "64 位", "128 位", "256 位"], answer: 2, hintPhrase: "地址空间更大", hintMeaning: "128 位" },
-  { id: "q340", tag: "网络基础", sub: "IP与子网", q: "A 类地址的默认子网掩码是？", options: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.128"], answer: 0, hintPhrase: "首字节为网络号", hintMeaning: "255.0.0.0" },
+  { id: "q338", tag: "网络基础", sub: "IP与子网", type: "judge", q: "IPv4 地址的长度是 32 位。", options: ["正确", "错误"], answer: 0, hintPhrase: "四个字节", hintMeaning: "32 位" },
+  { id: "q339", tag: "网络基础", sub: "IP与子网", type: "judge", q: "IPv6 地址的长度是 64 位。", options: ["正确", "错误"], answer: 1, hintPhrase: "地址空间更大", hintMeaning: "IPv6 是 128 位" },
+  { id: "q340", tag: "网络基础", sub: "IP与子网", type: "judge", q: "A 类地址的默认子网掩码是 255.0.0.0。", options: ["正确", "错误"], answer: 0, hintPhrase: "首字节为网络号", hintMeaning: "255.0.0.0" },
   { id: "q341", tag: "网络基础", sub: "IP与子网", q: "C 类地址的默认子网掩码是？", options: ["255.0.0.0", "255.255.0.0", "255.255.255.0", "255.255.255.252"], answer: 2, hintPhrase: "前三字节网络号", hintMeaning: "255.255.255.0" },
   { id: "q342", tag: "网络基础", sub: "IP与子网", q: "IP 地址 192.168.0.0 属于？", options: ["主机地址", "网络地址", "广播地址", "组播地址"], answer: 1, hintPhrase: "主机位全 0", hintMeaning: "网络地址" },
   { id: "q343", tag: "网络基础", sub: "IP与子网", q: "C 类网络 192.168.1.0/24 的广播地址是？", options: ["192.168.1.0", "192.168.1.1", "192.168.1.255", "192.168.1.254"], answer: 2, hintPhrase: "主机位全 1", hintMeaning: "192.168.1.255" },
-  { id: "q344", tag: "网络基础", sub: "IP与子网", q: "127.0.0.1 通常表示？", options: ["默认网关", "本机回环地址", "广播地址", "DNS 服务器"], answer: 1, hintPhrase: "回环测试", hintMeaning: "本机回环地址" },
+  { id: "q344", tag: "网络基础", sub: "IP与子网", type: "judge", q: "127.0.0.1 是本机回环地址。", options: ["正确", "错误"], answer: 0, hintPhrase: "回环测试", hintMeaning: "本机回环地址" },
   { id: "q345", tag: "网络基础", sub: "IP与子网", q: "私有地址 10.0.0.0~10.255.255.255 的掩码长度相当于？", options: ["/4", "/8", "/16", "/24"], answer: 1, hintPhrase: "10.0.0.0/8", hintMeaning: "/8" },
-  { id: "q346", tag: "网络基础", sub: "IP与子网", q: "一个 /28 子网可分配的主机地址数是？", options: ["6", "14", "30", "62"], answer: 1, hintPhrase: "2⁴−2", hintMeaning: "14 个" },
+  { id: "q346", tag: "网络基础", sub: "IP与子网", type: "judge", q: "一个 /28 子网可分配的主机地址数是 14 个。", options: ["正确", "错误"], answer: 0, hintPhrase: "2⁴−2", hintMeaning: "14 个可用地址" },
   { id: "q347", tag: "网络基础", sub: "IP与子网", q: "子网掩码 255.255.255.192 对应的前缀是？", options: ["/24", "/25", "/26", "/27"], answer: 2, hintPhrase: "192 是 2 位", hintMeaning: "/26" },
   { id: "q348", tag: "网络基础", sub: "IP与子网", q: "两台主机 192.168.1.10/26 与 192.168.1.70/26 是否同网段？", options: ["同网段", "不同网段", "都是广播地址", "无法判断"], answer: 1, hintPhrase: "网络号不同", hintMeaning: "不同网段" },
   { id: "q349", tag: "网络基础", sub: "IP与子网", q: "IP 地址与 MAC 地址的关系是？", options: ["完全相同", "IP 可变、MAC 固定", "MAC 可变、IP 固定", "都不可变"], answer: 1, hintPhrase: "逻辑与物理", hintMeaning: "IP 逻辑可变，MAC 物理固定" },
   { id: "q350", tag: "网络设备", sub: "交换机", q: "交换机在同一时刻可以同时进行多对端口通信，这得益于？", options: ["CSMA/CD", "交换矩阵与全双工", "路由表", "NAT"], answer: 1, hintPhrase: "端口独立通道", hintMeaning: "交换矩阵与全双工" },
   { id: "q351", tag: "网络设备", sub: "交换机", q: "VLAN 的主要作用是？", options: ["提高网速", "隔离广播域", "加密数据", "分配 IP"], answer: 1, hintPhrase: "逻辑划分", hintMeaning: "隔离广播域" },
   { id: "q352", tag: "网络设备", sub: "交换机", q: "不同 VLAN 之间通信需要借助？", options: ["集线器", "三层设备或路由器", "中继器", "网卡"], answer: 1, hintPhrase: "需要路由", hintMeaning: "三层设备或路由器" },
-  { id: "q353", tag: "网络设备", sub: "交换机", q: "生成树协议 STP 的作用是？", options: ["防止环路", "提高带宽", "分配地址", "加密数据"], answer: 0, hintPhrase: "破除环路", hintMeaning: "防止二层环路" },
+  { id: "q353", tag: "网络设备", sub: "交换机", type: "judge", q: "生成树协议 STP 的主要作用是防止二层环路。", options: ["正确", "错误"], answer: 0, hintPhrase: "破除环路", hintMeaning: "防止二层环路" },
   { id: "q354", tag: "网络设备", sub: "路由器", q: "路由表中“默认路由”通常写为？", options: ["0.0.0.0/0", "255.255.255.255", "127.0.0.0/8", "192.168.0.0/16"], answer: 0, hintPhrase: "匹配所有", hintMeaning: "0.0.0.0/0" },
   { id: "q355", tag: "网络设备", sub: "路由器", q: "静态路由的缺点是？", options: ["配置复杂、不能自动适应变化", "占用带宽大", "不能跨网段", "需要电力"], answer: 0, hintPhrase: "人工维护", hintMeaning: "不能自动适应拓扑变化" },
-  { id: "q356", tag: "网络设备", sub: "交换机", q: "路由器隔离的是？", options: ["冲突域", "广播域", "端口", "协议"], answer: 1, hintPhrase: "路由边界", hintMeaning: "广播域" },
+  { id: "q356", tag: "网络设备", sub: "交换机", type: "judge", q: "路由器可以隔离广播域。", options: ["正确", "错误"], answer: 0, hintPhrase: "路由边界", hintMeaning: "路由器隔离广播域" },
   { id: "q357", tag: "网络设备", sub: "交换机", q: "三层交换机相比路由器的主要优势是？", options: ["支持广域网", "局域网内转发性能更高", "不需要配置", "能防病毒"], answer: 1, hintPhrase: "硬件高速转发", hintMeaning: "局域网转发更快" },
   { id: "q358", tag: "网络设备", sub: "交换机", q: "交换机端口出现“广播风暴”最常见的原因是？", options: ["网线过长", "存在二层环路", "IP 冲突", "掩码错误"], answer: 1, hintPhrase: "环路导致", hintMeaning: "二层环路" },
   { id: "q359", tag: "网络设备", sub: "交换机", q: "链路聚合的作用是？", options: ["增加带宽并提供冗余", "隔离广播", "加密数据", "分配地址"], answer: 0, hintPhrase: "多链路捆绑", hintMeaning: "增带宽加冗余" },
-  { id: "q360", tag: "网络基础", sub: "传输介质", q: "双绞线中“双绞”的目的是？", options: ["美观", "减少电磁干扰", "增加长度", "降低成本"], answer: 1, hintPhrase: "抵消干扰", hintMeaning: "减少电磁干扰" },
+  { id: "q360", tag: "网络基础", sub: "传输介质", type: "judge", q: "双绞线采用双绞结构，是为了减少电磁干扰。", options: ["正确", "错误"], answer: 0, hintPhrase: "抵消干扰", hintMeaning: "减少电磁干扰" },
   { id: "q361", tag: "网络基础", sub: "传输介质", q: "超五类双绞线支持的典型速率是？", options: ["100Mbps", "1000Mbps", "10Gbps", "56Kbps"], answer: 1, hintPhrase: "Cat5e", hintMeaning: "1000Mbps" },
   { id: "q362", tag: "网络基础", sub: "传输介质", q: "单模光纤比多模光纤的优势是？", options: ["成本低", "传输距离更远", "接口简单", "不需要光源"], answer: 1, hintPhrase: "衰减小", hintMeaning: "传输距离更远" },
-  { id: "q363", tag: "网络基础", sub: "综合", q: "直通线两端线序是？", options: ["两端相同", "两端不同", "任意", "只有四芯"], answer: 0, hintPhrase: "同类设备", hintMeaning: "两端相同" },
+  { id: "q363", tag: "网络基础", sub: "综合", type: "judge", q: "直通线两端的线序是不相同的。", options: ["正确", "错误"], answer: 1, hintPhrase: "同类设备用直通", hintMeaning: "直通线两端线序相同" },
   { id: "q364", tag: "网络基础", sub: "传输介质", q: "交叉线常用于连接？", options: ["同种设备", "不同种设备（如交换机与交换机）", "光纤", "电话线"], answer: 1, hintPhrase: "异种设备", hintMeaning: "同类设备之间" },
   { id: "q365", tag: "网络基础", sub: "传输介质", q: "网络中“衰减”指的是？", options: ["信号变强", "信号随距离变弱", "频率升高", "误码率下降"], answer: 1, hintPhrase: "能量损耗", hintMeaning: "信号随距离减弱" },
   { id: "q366", tag: "网络基础", sub: "分层模型", q: "串扰会影响双绞线传输质量，主要通过什么抑制？", options: ["屏蔽层与双绞", "增加电压", "缩短波长", "使用集线器"], answer: 0, hintPhrase: "屏蔽与绞合", hintMeaning: "屏蔽层和绞合" },
   { id: "q367", tag: "网络基础", sub: "传输介质", q: "光纤连接器的常见类型是？", options: ["RJ-45", "LC/SC", "BNC", "RJ-11"], answer: 1, hintPhrase: "光纤专用", hintMeaning: "LC/SC 连接器" },
-  { id: "q368", tag: "网络协议", sub: "应用层协议", q: "DNS 的主要功能是？", options: ["分配地址", "域名与 IP 地址转换", "加密数据", "路由选择"], answer: 1, hintPhrase: "域名解析", hintMeaning: "域名转 IP" },
-  { id: "q369", tag: "网络协议", sub: "应用层协议", q: "HTTP 默认端口是？", options: ["21", "25", "80", "443"], answer: 2, hintPhrase: "明文网页", hintMeaning: "80" },
+  { id: "q368", tag: "网络协议", sub: "应用层协议", type: "judge", q: "DNS 的主要功能是把域名转换为 IP 地址。", options: ["正确", "错误"], answer: 0, hintPhrase: "域名解析", hintMeaning: "域名转 IP" },
+  { id: "q369", tag: "网络协议", sub: "应用层协议", type: "judge", q: "HTTP 默认使用 80 端口。", options: ["正确", "错误"], answer: 0, hintPhrase: "明文网页", hintMeaning: "80 端口" },
   { id: "q370", tag: "网络协议", sub: "传输层协议", q: "电子邮件地址中 @ 前面表示？", options: ["域名", "用户名", "服务器 IP", "端口"], answer: 1, hintPhrase: "账号名", hintMeaning: "用户名" },
   { id: "q371", tag: "网络协议", sub: "应用层协议", q: "SMTP 默认端口是？", options: ["21", "25", "53", "110"], answer: 1, hintPhrase: "发送邮件", hintMeaning: "25" },
   { id: "q372", tag: "网络协议", sub: "应用层协议", q: "POP3 默认端口是？", options: ["25", "53", "110", "143"], answer: 2, hintPhrase: "接收邮件", hintMeaning: "110" },
-  { id: "q373", tag: "网络协议", sub: "应用层协议", q: "HTTP 状态码 200 表示？", options: ["请求成功", "重定向", "客户端错误", "服务器错误"], answer: 0, hintPhrase: "OK", hintMeaning: "请求成功" },
-  { id: "q374", tag: "网络协议", sub: "应用层协议", q: "HTTP 状态码 404 表示？", options: ["成功", "未找到资源", "禁止访问", "服务器错误"], answer: 1, hintPhrase: "Not Found", hintMeaning: "资源未找到" },
+  { id: "q373", tag: "网络协议", sub: "应用层协议", type: "judge", q: "HTTP 状态码 200 表示资源未找到。", options: ["正确", "错误"], answer: 1, hintPhrase: "200 是成功", hintMeaning: "200 表示请求成功" },
+  { id: "q374", tag: "网络协议", sub: "应用层协议", type: "judge", q: "HTTP 状态码 404 表示请求成功。", options: ["正确", "错误"], answer: 1, hintPhrase: "404 是未找到", hintMeaning: "404 表示资源未找到" },
   { id: "q375", tag: "网络协议", sub: "应用层协议", q: "HTTPS 相比 HTTP 增加了？", options: ["压缩", "加密与身份认证", "缓存", "断点续传"], answer: 1, hintPhrase: "TLS 加密", hintMeaning: "加密与身份认证" },
   { id: "q376", tag: "网络协议", sub: "应用层协议", q: "DHCP 的主要作用是？", options: ["域名解析", "自动分配 IP 地址", "文件传输", "时间同步"], answer: 1, hintPhrase: "自动获取地址", hintMeaning: "自动分配 IP" },
   { id: "q377", tag: "网络协议", sub: "应用层协议", q: "TFTP 使用的传输层协议是？", options: ["TCP", "UDP", "ICMP", "ARP"], answer: 1, hintPhrase: "简单文件传输", hintMeaning: "UDP" },
-  { id: "q378", tag: "网络协议", sub: "网络层协议", q: "ARP 协议的作用是？", options: ["域名解析", "IP 地址解析为 MAC 地址", "分配地址", "路由选择"], answer: 1, hintPhrase: "地址解析", hintMeaning: "IP 转 MAC" },
+  { id: "q378", tag: "网络协议", sub: "网络层协议", type: "judge", q: "ARP 协议的作用是把 IP 地址解析为 MAC 地址。", options: ["正确", "错误"], answer: 0, hintPhrase: "地址解析", hintMeaning: "IP 转 MAC" },
   { id: "q379", tag: "网络协议", sub: "应用层协议", q: "URL 中的 “https://” 表示？", options: ["域名", "协议", "端口", "路径"], answer: 1, hintPhrase: "访问协议", hintMeaning: "协议" },
   { id: "q380", tag: "网络安全", sub: "病毒与威胁", q: "计算机病毒的主要特征是？", options: ["可读性", "传染性、破坏性、潜伏性", "兼容性", "开放性"], answer: 1, hintPhrase: "三大特征", hintMeaning: "传染破坏潜伏" },
   { id: "q381", tag: "网络安全", sub: "防护技术", q: "防火墙的基本类型包括？", options: ["包过滤与应用代理", "杀毒与备份", "加密与解密", "审计与监控"], answer: 0, hintPhrase: "两类", hintMeaning: "包过滤与应用代理" },
@@ -3186,7 +3192,7 @@ const IT_QUESTIONS = [
   { id: "q383", tag: "网络安全", sub: "病毒与威胁", q: "防止 U 盘传播病毒的有效措施是？", options: ["直接双击打开", "先杀毒再使用", "关闭显示器", "重命名文件"], answer: 1, hintPhrase: "先查杀", hintMeaning: "先杀毒再使用" },
   { id: "q384", tag: "网络安全", sub: "安全管理", q: "强密码应具备的特点是？", options: ["纯数字且短", "长度足够并混合多种字符", "用生日", "与用户名相同"], answer: 1, hintPhrase: "复杂度", hintMeaning: "长度与混合字符" },
   { id: "q385", tag: "网络安全", sub: "防护技术", q: "数据备份的 3-2-1 原则中“1”指？", options: ["一份备份放在异地", "每天备份一次", "只用一块硬盘", "只备份一周"], answer: 0, hintPhrase: "异地容灾", hintMeaning: "一份异地备份" },
-  { id: "q386", tag: "网络安全", sub: "病毒与威胁", q: "钓鱼网站常见的特征是？", options: ["域名与官方高度相似", "页面打不开", "没有图片", "加载缓慢"], answer: 0, hintPhrase: "仿冒域名", hintMeaning: "域名仿冒" },
+  { id: "q386", tag: "网络安全", sub: "病毒与威胁", type: "judge", q: "钓鱼网站常用与官方网站高度相似的域名来欺骗用户。", options: ["正确", "错误"], answer: 0, hintPhrase: "仿冒域名", hintMeaning: "域名仿冒是常见特征" },
   { id: "q387", tag: "网络安全", sub: "病毒与威胁", q: "入侵检测系统（IDS）的作用是？", options: ["主动阻断攻击", "检测并告警异常行为", "分配地址", "加密数据"], answer: 1, hintPhrase: "检测告警", hintMeaning: "检测并告警" },
   { id: "q388", tag: "网络安全", sub: "病毒与威胁", q: "为防勒索病毒，最重要的措施是？", options: ["关闭防火墙", "定期离线备份并更新补丁", "共用管理员账号", "关闭更新"], answer: 1, hintPhrase: "备份补丁", hintMeaning: "离线备份与打补丁" },
   { id: "q389", tag: "网络安全", sub: "病毒与威胁", q: "“中间人攻击”指？", options: ["攻击者截获并可能篡改通信", "攻击服务器硬盘", "发送垃圾邮件", "扫描端口"], answer: 0, hintPhrase: "窃听篡改", hintMeaning: "截获并篡改通信" },
@@ -3200,11 +3206,11 @@ const IT_QUESTIONS = [
   { id: "q397", tag: "网络基础", sub: "无线与接入", q: "5G 相比 4G 的主要优势是？", options: ["覆盖更广", "速率更高、时延更低", "更省电", "信号穿透更强"], answer: 1, hintPhrase: "高速低时延", hintMeaning: "高速低时延" },
   { id: "q398", tag: "网络基础", sub: "传输介质", q: "光纤宽带入户常用的设备是？", options: ["光猫（ONU）", "交换机", "集线器", "网桥"], answer: 0, hintPhrase: "光信号转电", hintMeaning: "光猫 ONU" },
   { id: "q399", tag: "网络基础", sub: "无线与接入", q: "手机共享热点给电脑上网，属于？", options: ["有线接入", "无线接入", "专线接入", "拨号接入"], answer: 1, hintPhrase: "无线接入", hintMeaning: "无线接入" },
-  { id: "q400", tag: "命令实操", sub: "连通性测试", q: "测试本机 IP 配置使用？", options: ["ipconfig", "ping", "tracert", "netstat"], answer: 0, hintPhrase: "查看配置", hintMeaning: "ipconfig" },
+  { id: "q400", tag: "命令实操", sub: "连通性测试", type: "judge", q: "ipconfig 命令可以查看本机的 IP 配置信息。", options: ["正确", "错误"], answer: 0, hintPhrase: "查看配置", hintMeaning: "ipconfig" },
   { id: "q401", tag: "命令实操", sub: "连通性测试", q: "释放并重新获取 IP 地址使用？", options: ["ipconfig /release 与 /renew", "ping -t", "netstat -a", "arp -d"], answer: 0, hintPhrase: "释放续租", hintMeaning: "release 与 renew" },
   { id: "q402", tag: "命令实操", sub: "连通性测试", q: "ping 不通网关，最可能的问题是？", options: ["DNS 故障", "本地链路或网卡故障", "网站宕机", "浏览器问题"], answer: 1, hintPhrase: "二层链路", hintMeaning: "本地链路或网卡" },
   { id: "q403", tag: "命令实操", sub: "连通性测试", q: "能 ping 通 IP 但打不开网页，最可能是？", options: ["DNS 解析故障", "网卡损坏", "网线断裂", "路由器关机"], answer: 0, hintPhrase: "域名解析", hintMeaning: "DNS 故障" },
-  { id: "q404", tag: "命令实操", sub: "连通性测试", q: "查看本机 MAC 地址使用？", options: ["ipconfig /all", "netstat -r", "tracert", "nslookup"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" },
+  { id: "q404", tag: "命令实操", sub: "连通性测试", type: "judge", q: "使用 ipconfig /all 可以查看本机的 MAC 地址。", options: ["正确", "错误"], answer: 0, hintPhrase: "详细信息", hintMeaning: "ipconfig /all" },
   { id: "q405", tag: "命令实操", sub: "连通性测试", q: "测试到某服务器经过的路由使用？", options: ["tracert", "ping", "arp", "netstat"], answer: 0, hintPhrase: "逐跳跟踪", hintMeaning: "tracert" },
   { id: "q406", tag: "命令实操", sub: "连通性测试", q: "检测端口是否开放可使用？", options: ["telnet 目标 端口", "ipconfig", "arp -a", "route print"], answer: 0, hintPhrase: "试探连接", hintMeaning: "telnet 目标端口" },
   { id: "q407", tag: "命令实操", sub: "故障排查", q: "网络中出现 IP 地址冲突，现象通常是？", options: ["网络时通时断并提示冲突", "完全无法开机", "屏幕变黑", "风扇异常"], answer: 0, hintPhrase: "冲突提示", hintMeaning: "时通时断并提示" },
@@ -3542,58 +3548,58 @@ const EE_QUESTIONS = [
   { id: "ee298", tag: "仪表与安全", sub: "综合", q: "从事电工作业的人员必须？", options: ["持证上岗", "年满 16 岁即可", "无需培训", "只要有经验"], answer: 0, hintPhrase: "特种作业", hintMeaning: "持证上岗" },
   { id: "ee299", tag: "仪表与安全", sub: "综合", q: "使用梯子进行电气作业时，应？", options: ["单人操作", "有人扶梯监护", "站在最高层", "带电作业"], answer: 1, hintPhrase: "防止坠落", hintMeaning: "有人扶梯监护" },
   { id: "ee300", tag: "仪表与安全", sub: "触电与急救", q: "更换灯泡前必须先？", options: ["戴手套", "断开电源", "站在椅子上", "用湿布擦拭"], answer: 1, hintPhrase: "防止触电", hintMeaning: "断开电源" },
-  { id: "ee301", tag: "电工基础", sub: "电路基本定律", q: "欧姆定律的表达式是？", options: ["I=U/R", "I=U×R", "U=I×R×R", "R=U×I"], answer: 0, hintPhrase: "电压除电阻", hintMeaning: "I=U/R" },
-  { id: "ee302", tag: "电工基础", sub: "直流电路计算", q: "两个 6Ω 电阻并联，总电阻是？", options: ["3Ω", "6Ω", "12Ω", "1.5Ω"], answer: 0, hintPhrase: "等值并联减半", hintMeaning: "3Ω" },
-  { id: "ee303", tag: "电工基础", sub: "直流电路计算", q: "电阻串联电路中，电流的关系是？", options: ["各处相等", "按阻值分配", "逐渐减小", "与电压成正比"], answer: 0, hintPhrase: "串联电流相同", hintMeaning: "各处电流相等" },
+  { id: "ee301", tag: "电工基础", sub: "电路基本定律", type: "judge", q: "欧姆定律的表达式是 I=U/R。", options: ["正确", "错误"], answer: 0, hintPhrase: "电压除电阻", hintMeaning: "I=U/R" },
+  { id: "ee302", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "两个 6Ω 电阻并联，总电阻为 12Ω。", options: ["正确", "错误"], answer: 1, hintPhrase: "并联减小", hintMeaning: "并联后为 3Ω" },
+  { id: "ee303", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "电阻串联电路中，各处的电流相等。", options: ["正确", "错误"], answer: 0, hintPhrase: "串联电流相同", hintMeaning: "各处相等" },
   { id: "ee304", tag: "电工基础", sub: "直流电路计算", q: "电阻并联电路中，电压的关系是？", options: ["各支路相等", "按阻值分配", "逐渐降低", "为零"], answer: 0, hintPhrase: "并联电压相同", hintMeaning: "各支路电压相等" },
   { id: "ee305", tag: "电工基础", sub: "直流电路计算", q: "一段导线电阻 10Ω、通过 2A 电流，其电压为？", options: ["5V", "10V", "20V", "40V"], answer: 2, hintPhrase: "U=IR", hintMeaning: "20V" },
-  { id: "ee306", tag: "电工基础", sub: "直流电路计算", q: "电功率的计算公式是？", options: ["P=UI", "P=U/I", "P=I/U", "P=U+I"], answer: 0, hintPhrase: "电压乘电流", hintMeaning: "P=UI" },
+  { id: "ee306", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "电功率的计算公式是 P=U/I。", options: ["正确", "错误"], answer: 1, hintPhrase: "功率是乘积", hintMeaning: "P=UI" },
   { id: "ee307", tag: "电工基础", sub: "直流电路计算", q: "1kW·h 表示？", options: ["1 度电", "1 瓦", "1 安", "1 伏"], answer: 0, hintPhrase: "电能单位", hintMeaning: "1 度电" },
   { id: "ee308", tag: "电工基础", sub: "电路基本定律", q: "基尔霍夫电流定律（KCL）适用于？", options: ["回路", "节点", "支路", "电源"], answer: 1, hintPhrase: "节点电流守恒", hintMeaning: "节点" },
   { id: "ee309", tag: "电工基础", sub: "电路基本定律", q: "基尔霍夫电压定律（KVL）适用于？", options: ["节点", "回路", "支路", "节点和支路"], answer: 1, hintPhrase: "回路电压代数和为零", hintMeaning: "回路" },
   { id: "ee310", tag: "电工基础", sub: "直流电路计算", q: "两个 4Ω 电阻串联后接 12V，电流为？", options: ["0.5A", "1.5A", "3A", "6A"], answer: 1, hintPhrase: "I=12/8", hintMeaning: "1.5A" },
   { id: "ee311", tag: "电工基础", sub: "直流电路计算", q: "额定 220V/100W 的灯泡，其额定电流约为？", options: ["0.23A", "0.45A", "1A", "2.2A"], answer: 1, hintPhrase: "I=P/U", hintMeaning: "约 0.45A" },
   { id: "ee312", tag: "电工基础", sub: "综合", q: "耗电 0.5kW·h 相当于？", options: ["0.5 度", "5 度", "50 度", "500 度"], answer: 0, hintPhrase: "1kW·h=1 度", hintMeaning: "0.5 度" },
-  { id: "ee313", tag: "电工基础", sub: "交流电基础", q: "正弦交流电的有效值与最大值的关系是？", options: ["相等", "有效值=最大值/√2", "有效值=最大值×√2", "有效值=最大值/2"], answer: 1, hintPhrase: "0.707 倍", hintMeaning: "最大值除以 √2" },
-  { id: "ee314", tag: "电工基础", sub: "交流电基础", q: "我国工频交流电的频率是？", options: ["50Hz", "60Hz", "100Hz", "1000Hz"], answer: 0, hintPhrase: "国标", hintMeaning: "50Hz" },
+  { id: "ee313", tag: "电工基础", sub: "交流电基础", type: "judge", q: "正弦交流电的有效值等于最大值除以 √2。", options: ["正确", "错误"], answer: 0, hintPhrase: "0.707 倍", hintMeaning: "最大值除以 √2" },
+  { id: "ee314", tag: "电工基础", sub: "交流电基础", type: "judge", q: "我国工频交流电的频率是 60Hz。", options: ["正确", "错误"], answer: 1, hintPhrase: "国标 50Hz", hintMeaning: "我国是 50Hz" },
   { id: "ee315", tag: "电工基础", sub: "交流电基础", q: "交流电的周期与频率的关系是？", options: ["T=f", "T=1/f", "T=f²", "T=2f"], answer: 1, hintPhrase: "互为倒数", hintMeaning: "T=1/f" },
   { id: "ee316", tag: "电工基础", sub: "交流电基础", q: "三相异步电动机定子绕组通入三相交流电后产生？", options: ["恒定磁场", "旋转磁场", "脉动磁场", "无磁场"], answer: 1, hintPhrase: "旋转磁场", hintMeaning: "旋转磁场" },
-  { id: "ee317", tag: "电工基础", sub: "三相电路", q: "三相四线制中的中性线俗称？", options: ["火线", "零线", "地线", "相线"], answer: 1, hintPhrase: "N 线", hintMeaning: "零线" },
-  { id: "ee318", tag: "电工基础", sub: "直流电路计算", q: "三相负载星形接法时，线电流与相电流的关系是？", options: ["相等", "线电流是相电流 3 倍", "线电流是相电流 √3 倍", "无关系"], answer: 0, hintPhrase: "星形接法", hintMeaning: "线电流等于相电流" },
-  { id: "ee319", tag: "电工基础", sub: "直流电路计算", q: "三相负载三角形接法时，线电压与相电压的关系是？", options: ["相等", "线电压是相电压 √3 倍", "线电压是相电压 3 倍", "无关系"], answer: 0, hintPhrase: "角接", hintMeaning: "线电压等于相电压" },
+  { id: "ee317", tag: "电工基础", sub: "三相电路", type: "judge", q: "三相四线制中的中性线俗称零线。", options: ["正确", "错误"], answer: 0, hintPhrase: "N 线", hintMeaning: "零线" },
+  { id: "ee318", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "三相负载星形接法时，线电流等于相电流。", options: ["正确", "错误"], answer: 0, hintPhrase: "星形接法", hintMeaning: "两者相等" },
+  { id: "ee319", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "三相负载三角形接法时，线电压等于相电压。", options: ["正确", "错误"], answer: 0, hintPhrase: "角接", hintMeaning: "两者相等" },
   { id: "ee320", tag: "电工基础", sub: "交流电基础", q: "交流电路中感抗 XL 的计算公式是？", options: ["XL=2πfL", "XL=1/(2πfL)", "XL=2πfC", "XL=fL"], answer: 0, hintPhrase: "与频率成正比", hintMeaning: "XL=2πfL" },
   { id: "ee321", tag: "电工基础", sub: "交流电基础", q: "交流电路中容抗 XC 的计算公式是？", options: ["XC=2πfC", "XC=1/(2πfC)", "XC=2πfL", "XC=fC"], answer: 1, hintPhrase: "与频率成反比", hintMeaning: "XC=1/(2πfC)" },
   { id: "ee322", tag: "电工基础", sub: "直流电路计算", q: "功率因数 cosφ 表示？", options: ["有功功率与视在功率之比", "电压与电流之比", "电阻与电抗之比", "频率之比"], answer: 0, hintPhrase: "有功占视在", hintMeaning: "有功与视在之比" },
-  { id: "ee323", tag: "电工基础", sub: "直流电路计算", q: "变压器的变比等于？", options: ["一次电压与二次电压之比", "二次电压与一次电压之比", "功率之比", "频率之比"], answer: 0, hintPhrase: "U1/U2", hintMeaning: "一次与二次电压之比" },
+  { id: "ee323", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "变压器的变比等于一次电压与二次电压之比。", options: ["正确", "错误"], answer: 0, hintPhrase: "U1/U2", hintMeaning: "一次与二次电压之比" },
   { id: "ee324", tag: "电工基础", sub: "磁路与变压器", q: "变压器一次接 220V、二次输出 22V，变比是？", options: ["1:10", "10:1", "1:22", "22:1"], answer: 1, hintPhrase: "220/22", hintMeaning: "10:1" },
-  { id: "ee325", tag: "电工基础", sub: "直流电路计算", q: "变压器铁芯采用硅钢片叠压的目的是？", options: ["减小涡流损耗", "增大电阻", "便于散热", "降低成本"], answer: 0, hintPhrase: "减小涡流", hintMeaning: "减小涡流损耗" },
+  { id: "ee325", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "变压器铁芯采用硅钢片叠压，可以减小涡流损耗。", options: ["正确", "错误"], answer: 0, hintPhrase: "减小涡流", hintMeaning: "硅钢片叠压" },
   { id: "ee326", tag: "电工基础", sub: "直流电路计算", q: "变压器空载时，二次电流为？", options: ["很大", "为零", "等于一次电流", "等于额定电流"], answer: 1, hintPhrase: "无负载", hintMeaning: "为零" },
   { id: "ee327", tag: "电工基础", sub: "直流电路计算", q: "互感现象是指？", options: ["一个线圈电流变化在另一线圈产生感应电动势", "电阻发热", "电容放电", "电池供电"], answer: 0, hintPhrase: "磁耦合", hintMeaning: "磁耦合产生感应电动势" },
   { id: "ee328", tag: "电工基础", sub: "磁路与变压器", q: "变压器的主要损耗包括？", options: ["铜损和铁损", "只有铜损", "只有铁损", "无损耗"], answer: 0, hintPhrase: "两类损耗", hintMeaning: "铜损与铁损" },
   { id: "ee329", tag: "电工基础", sub: "磁路与变压器", q: "自耦变压器的特点是？", options: ["一次二次共用部分绕组", "完全隔离", "不能变比", "只能升压"], answer: 0, hintPhrase: "共用绕组", hintMeaning: "共用部分绕组" },
   { id: "ee330", tag: "电工基础", sub: "直流电路计算", q: "电流互感器使用时二次侧严禁？", options: ["短路", "开路", "接地", "接负载"], answer: 1, hintPhrase: "防止高压危险", hintMeaning: "严禁开路" },
-  { id: "ee331", tag: "电工基础", sub: "交流电基础", q: "三相异步电动机的同步转速 n1 与极对数 p、频率 f 的关系是？", options: ["n1=60f/p", "n1=60p/f", "n1=f/p", "n1=60fp"], answer: 0, hintPhrase: "转速公式", hintMeaning: "n1=60f/p" },
-  { id: "ee332", tag: "电工基础", sub: "三相电路", q: "两极三相异步电动机在 50Hz 下的同步转速是？", options: ["1500r/min", "3000r/min", "1000r/min", "750r/min"], answer: 1, hintPhrase: "60×50/1", hintMeaning: "3000r/min" },
+  { id: "ee331", tag: "电工基础", sub: "交流电基础", type: "judge", q: "三相异步电动机的同步转速 n1=60f/p。", options: ["正确", "错误"], answer: 0, hintPhrase: "转速公式", hintMeaning: "n1=60f/p" },
+  { id: "ee332", tag: "电工基础", sub: "三相电路", type: "judge", q: "两极三相异步电动机在 50Hz 下的同步转速是 1500r/min。", options: ["正确", "错误"], answer: 1, hintPhrase: "算式 60×50/1", hintMeaning: "应为 3000r/min" },
   { id: "ee333", tag: "电工基础", sub: "电动机与控制", q: "异步电动机转差率通常在？", options: ["0.01~0.06", "0.5 以上", "1 以上", "等于 0"], answer: 0, hintPhrase: "额定运行范围", hintMeaning: "0.01~0.06" },
-  { id: "ee334", tag: "电工基础", sub: "直流电路计算", q: "电动机实现反转的方法是？", options: ["任意对调两相电源线", "增加电压", "增加负载", "减少频率"], answer: 0, hintPhrase: "改变相序", hintMeaning: "对调两相电源线" },
+  { id: "ee334", tag: "电工基础", sub: "直流电路计算", type: "judge", q: "任意对调两相电源线，就可以让三相电动机反转。", options: ["正确", "错误"], answer: 0, hintPhrase: "改变相序", hintMeaning: "对调两相即可" },
   { id: "ee335", tag: "电工基础", sub: "直流电路计算", q: "接触器的主要作用是？", options: ["频繁接通和断开主电路", "测量电流", "变换电压", "整流"], answer: 0, hintPhrase: "控制主电路", hintMeaning: "频繁接通断开主电路" },
   { id: "ee336", tag: "电工基础", sub: "电动机与控制", q: "热继电器的主要作用是？", options: ["过载保护", "短路保护", "漏电保护", "欠压保护"], answer: 0, hintPhrase: "过载保护", hintMeaning: "电动机过载保护" },
   { id: "ee337", tag: "电工基础", sub: "电动机与控制", q: "熔断器在电路中的作用是？", options: ["短路保护", "过载保护", "漏电保护", "稳压"], answer: 0, hintPhrase: "短路保护", hintMeaning: "短路保护" },
   { id: "ee338", tag: "电工基础", sub: "电动机与控制", q: "按钮在控制电路中通常用作？", options: ["主电路开关", "发出控制信号", "测量元件", "保护元件"], answer: 1, hintPhrase: "控制元件", hintMeaning: "发出控制信号" },
-  { id: "ee339", tag: "模拟电路", sub: "二极管与整流", q: "二极管的主要特性是？", options: ["单向导电性", "放大作用", "储能作用", "振荡作用"], answer: 0, hintPhrase: "单向导电", hintMeaning: "单向导电性" },
+  { id: "ee339", tag: "模拟电路", sub: "二极管与整流", type: "judge", q: "二极管具有单向导电性。", options: ["正确", "错误"], answer: 0, hintPhrase: "单向导电", hintMeaning: "单向导电" },
   { id: "ee340", tag: "模拟电路", sub: "二极管与整流", q: "二极管反向截止时，电流？", options: ["很大", "近似为零", "等于正向电流", "反向增大"], answer: 1, hintPhrase: "截止", hintMeaning: "近似为零" },
   { id: "ee341", tag: "模拟电路", sub: "二极管与整流", q: "桥式整流电路需要几只二极管？", options: ["1", "2", "4", "6"], answer: 2, hintPhrase: "桥式整流", hintMeaning: "4 只" },
-  { id: "ee342", tag: "模拟电路", sub: "二极管与整流", q: "半波整流输出的直流电压约为输入的？", options: ["0.45 倍", "0.9 倍", "1.2 倍", "2 倍"], answer: 0, hintPhrase: "半波效率低", hintMeaning: "0.45 倍" },
+  { id: "ee342", tag: "模拟电路", sub: "二极管与整流", type: "judge", q: "半波整流输出的直流电压约为输入电压的 0.9 倍。", options: ["正确", "错误"], answer: 1, hintPhrase: "半波约 0.45 倍", hintMeaning: "全波才是 0.9 倍" },
   { id: "ee343", tag: "模拟电路", sub: "二极管与整流", q: "整流后加电容滤波，输出电压会？", options: ["降低", "升高并变平滑", "不变", "变为零"], answer: 1, hintPhrase: "滤波提升", hintMeaning: "升高且更平滑" },
-  { id: "ee344", tag: "模拟电路", sub: "二极管与整流", q: "稳压二极管工作在？", options: ["正向导通区", "反向击穿区", "截止区", "饱和区"], answer: 1, hintPhrase: "稳压区", hintMeaning: "反向击穿区" },
+  { id: "ee344", tag: "模拟电路", sub: "二极管与整流", type: "judge", q: "稳压二极管工作在反向击穿区。", options: ["正确", "错误"], answer: 0, hintPhrase: "稳压区", hintMeaning: "反向击穿区" },
   { id: "ee345", tag: "模拟电路", sub: "二极管与整流", q: "发光二极管接入电路时必须？", options: ["串联限流电阻", "并联电源", "反接", "不加任何元件"], answer: 0, hintPhrase: "限制电流", hintMeaning: "串联限流电阻" },
   { id: "ee346", tag: "模拟电路", sub: "三极管与放大", q: "三极管放大时，发射结和集电结的偏置是？", options: ["都正偏", "发射结正偏、集电结反偏", "都反偏", "发射结反偏"], answer: 1, hintPhrase: "放大条件", hintMeaning: "发射结正偏、集电结反偏" },
   { id: "ee347", tag: "模拟电路", sub: "二极管与整流", q: "二极管两端加反向电压超过击穿电压会？", options: ["正向导通", "反向击穿", "无变化", "变为开路"], answer: 1, hintPhrase: "击穿", hintMeaning: "反向击穿" },
   { id: "ee348", tag: "模拟电路", sub: "二极管与整流", q: "整流电路的作用是？", options: ["交流变直流", "直流变交流", "升压", "稳频"], answer: 0, hintPhrase: "整流", hintMeaning: "交流变直流" },
-  { id: "ee349", tag: "模拟电路", sub: "三极管与放大", q: "三极管的三个电极是？", options: ["发射极、基极、集电极", "正极、负极、地", "栅极、源极、漏极", "阳极、阴极、控制极"], answer: 0, hintPhrase: "三极管结构", hintMeaning: "发射极基极集电极" },
+  { id: "ee349", tag: "模拟电路", sub: "三极管与放大", type: "judge", q: "三极管的三个电极分别是发射极、基极、集电极。", options: ["正确", "错误"], answer: 0, hintPhrase: "三极管结构", hintMeaning: "发射极基极集电极" },
   { id: "ee350", tag: "模拟电路", sub: "三极管与放大", q: "三极管的电流关系是？", options: ["Ie=Ic+Ib", "Ic=Ie+Ib", "Ib=Ic+Ie", "Ie=Ic−Ib"], answer: 0, hintPhrase: "发射极电流最大", hintMeaning: "Ie=Ic+Ib" },
   { id: "ee351", tag: "模拟电路", sub: "三极管与放大", q: "放大电路中，基极电流的微小变化引起？", options: ["集电极电流较大变化", "电压不变", "无变化", "频率变化"], answer: 0, hintPhrase: "电流放大", hintMeaning: "集电极电流较大变化" },
-  { id: "ee352", tag: "模拟电路", sub: "三极管与放大", q: "共射放大电路的输出与输入相位关系是？", options: ["相同", "反相", "相差 90°", "无关系"], answer: 1, hintPhrase: "倒相", hintMeaning: "反相" },
+  { id: "ee352", tag: "模拟电路", sub: "三极管与放大", type: "judge", q: "共射放大电路的输出与输入相位相同。", options: ["正确", "错误"], answer: 1, hintPhrase: "共射反相", hintMeaning: "输出与输入反相" },
   { id: "ee353", tag: "模拟电路", sub: "三极管与放大", q: "静态工作点设置过低会导致？", options: ["截止失真", "饱和失真", "无失真", "频率失真"], answer: 0, hintPhrase: "进入截止", hintMeaning: "截止失真" },
   { id: "ee354", tag: "模拟电路", sub: "三极管与放大", q: "静态工作点设置过高会导致？", options: ["截止失真", "饱和失真", "无失真", "交越失真"], answer: 1, hintPhrase: "进入饱和", hintMeaning: "饱和失真" },
   { id: "ee355", tag: "模拟电路", sub: "三极管与放大", q: "放大电路的输入电阻越大，对信号源的影响？", options: ["越大", "越小", "不变", "无关"], answer: 1, hintPhrase: "对信号源负载轻", hintMeaning: "越小" },
@@ -3614,7 +3620,7 @@ const EE_QUESTIONS = [
   { id: "ee389", tag: "仪表与安全", sub: "万用表与仪表", q: "测量电流时，电流表应？", options: ["并联", "串联在电路中", "接外壳", "不接入"], answer: 1, hintPhrase: "串联测量", hintMeaning: "串联在电路中" },
   { id: "ee390", tag: "仪表与安全", sub: "万用表与仪表", q: "钳形电流表测量时不需要？", options: ["闭合钳口", "断开电路", "选择量程", "读取数值"], answer: 1, hintPhrase: "不断电测量", hintMeaning: "不需要断开电路" },
   { id: "ee391", tag: "仪表与安全", sub: "万用表与仪表", q: "兆欧表用于测量？", options: ["电压", "绝缘电阻", "电流", "功率"], answer: 1, hintPhrase: "绝缘电阻", hintMeaning: "绝缘电阻" },
-  { id: "ee392", tag: "仪表与安全", sub: "安全用电", q: "人体安全电压一般不高于？", options: ["12V", "36V", "110V", "220V"], answer: 1, hintPhrase: "国标", hintMeaning: "36V" },
+  { id: "ee392", tag: "仪表与安全", sub: "安全用电", type: "judge", q: "人体安全电压一般不高于 36V。", options: ["正确", "错误"], answer: 0, hintPhrase: "国标", hintMeaning: "36V" },
   { id: "ee393", tag: "仪表与安全", sub: "触电与急救", q: "发现有人触电，首先应？", options: ["直接用手拉开", "切断电源或用绝缘物挑开电线", "泼水", "摇醒"], answer: 1, hintPhrase: "先断电", hintMeaning: "切断电源" },
   { id: "ee394", tag: "仪表与安全", sub: "触电与急救", q: "电气火灾时不能使用？", options: ["干粉灭火器", "二氧化碳灭火器", "水", "断电后灭火"], answer: 2, hintPhrase: "水导电", hintMeaning: "不能用水" },
   { id: "ee395", tag: "仪表与安全", sub: "安全用电", q: "保护接地的主要作用是？", options: ["降低设备外壳对地电压", "提高电压", "增大电流", "节约电能"], answer: 0, hintPhrase: "安全防护", hintMeaning: "降低外壳对地电压" },
@@ -3684,6 +3690,8 @@ function balanceOptions(list){
     };
   }
   list.forEach(function(q){
+    /* 判断题固定「正确 / 错误」顺序，不参与打乱 */
+    if(q.type === "judge") return;
     const rnd = makeRng(hashSeed(q.id));
     const order = [0, 1, 2, 3];
     for(let i = 3; i > 0; i--){
@@ -4132,10 +4140,13 @@ function renderPhraseQuestion(){
   if(!q){ finishPhraseRound(); return; }
   phraseAnswered = false;
   const sentence = document.getElementById("phraseSentence");
-  if(sentence) sentence.textContent = q.q;
+  const isJudge = q.type === "judge";
+  if(sentence) sentence.textContent = isJudge ? "【判断】" + q.q : q.q;
   const box = document.getElementById("phraseOptions");
   if(box){
+    box.className = "phrase-options" + (isJudge ? " judge-mode" : "");
     box.innerHTML = q.options.map(function(opt, i){
+      if(isJudge) return '<div class="phrase-option judge-option" data-idx="' + i + '">' + escapeHTML(opt) + "</div>";
       return '<div class="phrase-option" data-idx="' + i + '"><span class="opt-index">' + "ABCD"[i] + "</span><span>" + escapeHTML(opt) + "</span></div>";
     }).join("");
     box.querySelectorAll(".phrase-option").forEach(function(el){
