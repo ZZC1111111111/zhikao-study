@@ -1,5 +1,5 @@
 /* 职教刷题 Service Worker：离线可用 + 自动更新 */
-const VERSION = 'v2.0.3';
+const VERSION = 'v2.0.4';
 const CACHE = 'zhikao-' + VERSION;
 /* 只预缓存外壳；index.html 走网络优先，保证更新能立刻拿到 */
 const PRECACHE = ['./manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
