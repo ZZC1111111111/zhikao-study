@@ -1,0 +1,26 @@
+name: build-android-apk
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build APK
+        run: |
+          chmod +x android/build.sh
+          bash android/build.sh
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhikao-apk
+          path: android/out/*.apk
+          if-no-files-found: error
