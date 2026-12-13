@@ -23,6 +23,13 @@ public class MainActivity extends Activity {
 
         if (Build.VERSION.SDK_INT >= 21) {
             WebView.setWebContentsDebuggingEnabled(false);
+            /* 状态栏染成淡蓝，避免出现黑条 */
+            getWindow().setStatusBarColor(0xFFEEF8FF);
+            getWindow().setNavigationBarColor(0xFFF5F9FF);
+        }
+        if (Build.VERSION.SDK_INT >= 23) {
+            /* 浅色背景 + 深色状态栏图标 */
+            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         }
 
         web = new WebView(this);
