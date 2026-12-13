@@ -2037,7 +2037,7 @@ body.subject-ee .phrase-question-card .phrase-progress-bar-inner{
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.0<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.1<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2193,6 +2193,7 @@ body.subject-ee .phrase-question-card .phrase-progress-bar-inner{
       <div class="today-back-wrap"><button class="back-btn" onclick="backToMenu()">← 返回</button></div>
       <div class="today-title">错题库</div>
     </div>
+    <div class="tag-row" id="errorTagRow"></div>
     <div class="error-view-meta" id="errorRemain"></div>
     <div class="phrase-question-card" id="errorQuestionCard">
       <div class="phrase-sentence" id="errorQuestionText"></div>
@@ -3575,6 +3576,7 @@ const PAGES = ["mainPage", "cardSubView", "readView", "errorView", "profileView"
 let currentNavId = "btnHome";
 
 let errorBank = [];
+let errorFilter = "all";
 /* 错题答对次数：key 为题目 id，答对 +1（答错不清零），累计满 10 次移出错题库 */
 let errorStreak = {};
 
@@ -4431,6 +4433,33 @@ function openErrorView(){
   errorIndex = 0;
   renderErrorCard();
 }
+function errorList(){
+  return errorBank.filter(function(id){
+    const q = questionById[id];
+    if(!q) return false;
+    return errorFilter === "all" || q.tag === errorFilter;
+  });
+}
+function buildErrorTags(){
+  const row = document.getElementById("errorTagRow");
+  if(!row) return;
+  const cats = [];
+  errorBank.forEach(function(id){
+    const q = questionById[id];
+    if(q && cats.indexOf(q.tag) === -1) cats.push(q.tag);
+  });
+  if(cats.length === 0){
+    row.innerHTML = "";
+    row.style.display = "none";
+    return;
+  }
+  row.style.display = "flex";
+  let html = '<button type="button" class="tag' + (errorFilter === "all" ? " active" : "") + '" data-etag="all">全部</button>';
+  cats.forEach(function(c){
+    html += '<button type="button" class="tag' + (errorFilter === c ? " active" : "") + '" data-etag="' + c + '">' + c + '</button>';
+  });
+  row.innerHTML = html;
+}
 function renderErrorCard(){
   const textEl = document.getElementById("errorQuestionText");
   const optEl = document.getElementById("errorOptions");
@@ -4440,25 +4469,35 @@ function renderErrorCard(){
   if(errorTimer){ clearTimeout(errorTimer); errorTimer = null; }
   errorAnswered = false;
   if(fb){ fb.textContent = ""; fb.className = "phrase-feedback"; }
+  const list = errorList();
   if(errorBank.length === 0){
     textEl.textContent = "🎉 错题库是空的，去刷题吧";
     optEl.innerHTML = "";
     if(remain) remain.textContent = "剩余 0 题";
     return;
   }
-  if(errorIndex >= errorBank.length) errorIndex = 0;
-  const id = errorBank[errorIndex];
+  if(list.length === 0){
+    textEl.textContent = "该分类下暂无错题";
+    optEl.innerHTML = "";
+    if(remain) remain.textContent = "分类「" + errorFilter + "」0 题";
+    return;
+  }
+  if(errorIndex >= list.length) errorIndex = 0;
+  const id = list[errorIndex];
   const q = questionById[id];
   if(!q){ removeErrorById(id); renderErrorCard(); return; }
   const streak = errorStreak[id] || 0;
-  textEl.textContent = q.q;
+  const isJudge = q.type === "judge";
+  textEl.textContent = isJudge ? "【判断】" + q.q : q.q;
+  optEl.className = "phrase-options" + (isJudge ? " judge-mode" : "");
   optEl.innerHTML = q.options.map(function(opt, i){
+    if(isJudge) return '<div class="phrase-option judge-option" data-idx="' + i + '">' + escapeHTML(opt) + "</div>";
     return '<div class="phrase-option" data-idx="' + i + '"><span class="opt-index">' + "ABCD"[i] + "</span><span>" + escapeHTML(opt) + "</span></div>";
   }).join("");
   optEl.querySelectorAll(".phrase-option").forEach(function(el){
     el.addEventListener("click", function(){ answerError(parseInt(el.dataset.idx, 10), id); });
   });
-  if(remain) remain.textContent = "剩余 " + errorBank.length + " 题 · 答对 " + streak + "/10 自动移出";
+  if(remain) remain.textContent = "剩余 " + list.length + " 题" + (errorFilter === "all" ? "" : "（" + errorFilter + "）") + " · 答对 " + streak + "/10 自动移出";
 }
 function answerError(idx, id){
   if(errorAnswered) return;
@@ -4480,7 +4519,8 @@ function answerError(idx, id){
       saveErrorStreak();
       errorTimer = setTimeout(function(){
         removeErrorById(id);
-        if(errorIndex >= errorBank.length) errorIndex = 0;
+        buildErrorTags();
+        if(errorIndex >= errorList().length) errorIndex = 0;
         renderErrorCard();
         showToast("已掌握，移出错题库");
       }, 900);
@@ -4498,12 +4538,14 @@ function answerError(idx, id){
   errorTimer = setTimeout(function(){ advanceError(); }, 1100);
 }
 function advanceError(){
-  if(errorBank.length === 0){ renderErrorCard(); return; }
-  errorIndex = (errorIndex + 1) % errorBank.length;
+  const list = errorList();
+  if(list.length === 0){ renderErrorCard(); return; }
+  errorIndex = (errorIndex + 1) % list.length;
   renderErrorCard();
 }
 function nextError(){
   if(errorBank.length === 0){ showToast("错题库是空的"); return; }
+  if(errorList().length === 0){ showToast("该分类下暂无错题"); return; }
   advanceError();
 }
 /* ================= 我的 ================= */
@@ -4684,6 +4726,20 @@ function bindStaticEvents(){
       buildPhraseTags();
       startPhraseRound();
       focusActiveTag("phraseTagRow");
+    });
+  }
+  const errorTagRow = document.getElementById("errorTagRow");
+  if(errorTagRow){
+    errorTagRow.addEventListener("click", function(e){
+      const tag = e.target.closest(".tag");
+      if(!tag) return;
+      const val = tag.dataset.etag || "all";
+      if(val === errorFilter){ focusActiveTag("errorTagRow"); return; }
+      errorFilter = val;
+      errorIndex = 0;
+      buildErrorTags();
+      renderErrorCard();
+      focusActiveTag("errorTagRow");
     });
   }
   const vocabTagRow = document.getElementById("vocabTagRow");
