@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>职教高考网络技术 · 淡蓝科技版</title>
+<!-- PWA：可安装到桌面、离线可用 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#eef8ff" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="职教刷题">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 /* 根元素：避免切换学科时出现横向滚动条与滚动条宽度跳变 */
 html{ overflow-x: hidden; overflow-x: clip; scrollbar-gutter: stable; }
@@ -2124,7 +2133,7 @@ body.subject-ee.dark-mode .daily-val{ color:#6ee7b7; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.48<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.49<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2380,6 +2389,17 @@ body.subject-ee.dark-mode .daily-val{ color:#6ee7b7; }
   </div>
 </div>
 <div class="toast-tip" id="toastTip"></div>
+<script>
+/* PWA：注册 Service Worker，实现离线与自动更新 */
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("service-worker.js").then(function(reg){
+      /* 发现新版本时立刻激活，下次打开即为最新 */
+      if(reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+    }).catch(function(){});
+  });
+}
+</script>
 <script>
 /* ================= 防误触缩放 ================= */
 document.addEventListener("dblclick", function(e){
