@@ -7,6 +7,7 @@
 <!-- PWA：可安装到桌面、离线可用 -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#eef8ff" id="themeColorMeta">
+<meta name="color-scheme" content="light dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2053,29 +2054,57 @@ body.dark-mode .daily-val{ color:#93c5fd; }
 body.subject-ee .daily-btn{ border-color: rgba(167,243,208,0.85); color:#047857; }
 body.subject-ee .daily-val{ color:#047857; }
 body.subject-ee.dark-mode .daily-val{ color:#6ee7b7; }
-/* 启动动画 */
+/* 启动动画（纯合成层动画，两端一致） */
 .boot-splash{
   position: fixed; inset: 0; z-index: 9999;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; background: #eef8ff;
-  opacity: 1; transition: opacity 0.38s ease;
+  gap: 16px; background: #eef8ff;
+  opacity: 1;
+  will-change: opacity;
+  transition: opacity 0.42s cubic-bezier(0.22,1,0.36,1);
+  contain: layout paint style;
+  -webkit-tap-highlight-color: transparent;
 }
 .boot-splash.hide{ opacity: 0; pointer-events: none; }
 .boot-logo{
-  width: 84px; height: 84px; border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(37,99,235,0.28);
-  animation: bootPop 0.5s cubic-bezier(0.34,1.4,0.64,1) both;
+  width: 88px; height: 88px; border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(37,99,235,0.26);
+  animation: bootIn 0.62s cubic-bezier(0.22,1,0.36,1) both;
+  will-change: transform, opacity;
 }
-.boot-name{ font-size: 19px; font-weight: 800; color: #1d4ed8; letter-spacing: 1px; }
-.boot-sub{ font-size: 12px; color: #94a3b8; }
-@keyframes bootPop{
-  from{ opacity: 0; transform: translateY(10px) scale(0.9); }
+.boot-name{
+  font-size: 19px; font-weight: 800; color: #1d4ed8; letter-spacing: 1px;
+  animation: bootText 0.6s 0.10s cubic-bezier(0.22,1,0.36,1) both;
+}
+.boot-sub{
+  font-size: 12px; color: #94a3b8;
+  animation: bootText 0.6s 0.18s cubic-bezier(0.22,1,0.36,1) both;
+}
+.boot-dots{ display: flex; gap: 7px; margin-top: 2px; }
+.boot-dots i{
+  width: 6px; height: 6px; border-radius: 50%; background: #93c5fd;
+  animation: bootDot 1.15s infinite ease-in-out;
+}
+.boot-dots i:nth-child(2){ animation-delay: 0.14s; }
+.boot-dots i:nth-child(3){ animation-delay: 0.28s; }
+@keyframes bootIn{
+  from{ opacity: 0; transform: translateY(14px) scale(0.86); }
   to{ opacity: 1; transform: none; }
+}
+@keyframes bootText{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: none; }
+}
+@keyframes bootDot{
+  0%, 80%, 100%{ opacity: 0.25; transform: scale(0.8); }
+  40%{ opacity: 1; transform: scale(1); }
 }
 body.dark-mode .boot-splash{ background: #0f172a; }
 body.dark-mode .boot-name{ color: #93c5fd; }
+body.dark-mode .boot-dots i{ background: #3b82f6; }
 body.subject-ee .boot-splash{ background: #f2fdf8; }
 body.subject-ee .boot-name{ color: #047857; }
+body.subject-ee .boot-dots i{ background: #34d399; }
 </style>
 </head>
 <body>
@@ -2084,6 +2113,7 @@ body.subject-ee .boot-name{ color: #047857; }
   <img class="boot-logo" src="icon-192.png" alt="">
   <div class="boot-name">职教刷题</div>
   <div class="boot-sub">网络技术 · 电工电子</div>
+  <div class="boot-dots"><i></i><i></i><i></i></div>
 </div>
 <!-- 顶部玻璃状态栏 -->
 <div class="top-bar">
@@ -2173,7 +2203,7 @@ body.subject-ee .boot-name{ color: #047857; }
           <div class="entry-sub" id="homeLibSub">术语 · 题目速查</div>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.53<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v1.0.54<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -2431,15 +2461,29 @@ body.subject-ee .boot-name{ color: #047857; }
 <div class="toast-tip" id="toastTip"></div>
 <script>
 /* PWA：注册 Service Worker，实现离线与自动更新 */
-/* 启动动画：首帧渲染完成后淡出 */
-window.addEventListener("load", function(){
-  const bs = document.getElementById("bootSplash");
-  if(!bs) return;
-  setTimeout(function(){
-    bs.classList.add("hide");
-    setTimeout(function(){ if(bs && bs.parentNode) bs.parentNode.removeChild(bs); }, 450);
-  }, 380);
-});
+/* 启动动画：最短展示 560ms，首帧绘制完成后再淡出，避免闪烁 */
+(function(){
+  var bootStart = Date.now();
+  var MIN_SHOW = 560;
+  var done = false;
+  function hideBoot(){
+    if(done) return;
+    done = true;
+    var bs = document.getElementById("bootSplash");
+    if(!bs) return;
+    var wait = Math.max(0, MIN_SHOW - (Date.now() - bootStart));
+    setTimeout(function(){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          bs.classList.add("hide");
+          setTimeout(function(){ if(bs && bs.parentNode) bs.parentNode.removeChild(bs); }, 520);
+        });
+      });
+    }, wait);
+  }
+  if(document.readyState === "complete") hideBoot();
+  else window.addEventListener("load", hideBoot);
+})();
 if("serviceWorker" in navigator){
   window.addEventListener("load", function(){
     navigator.serviceWorker.register("service-worker.js").then(function(reg){
