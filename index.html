@@ -2101,7 +2101,7 @@ body.subject-ee.dark-mode .top-bar-msg.show{
           <button type="button" class="install-btn" id="installBtn" onclick="event.stopPropagation(); doInstall()" style="display:none">立即安装</button>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.6<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.7<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
@@ -3802,7 +3802,7 @@ function updateNavIndicator(navId){
   ind.classList.remove("no-anim");
 }
 function backToMenu(){
-  if(currentPageId === "mainPage"){ focusActiveTag("phraseTagRow"); return; }
+  if(currentPageId === "mainPage") return;
   showPage("mainPage", "btnHome");
 }
 
@@ -3939,7 +3939,7 @@ let phraseAnswered = false;
 let phraseTimer = null;
 
 function openPhrasePractice(){
-  if(currentPageId === "phrasePracticeView"){ focusActiveTag("phraseTagRow"); return; }
+  if(currentPageId === "phrasePracticeView") return;
   showPage("phrasePracticeView", "btnMemo");
   buildPhraseTags();
   if(!phraseRound.active) startPhraseRound();
@@ -4500,7 +4500,7 @@ let errorAnswered = false;
 let errorTimer = null;
 
 function openErrorView(){
-  if(currentPageId === "errorView"){ focusActiveTag("errorTagRow"); return; }
+  if(currentPageId === "errorView") return;
   showPage("errorView", "btnError");
   errorIndex = 0;
   renderErrorCard();
@@ -4771,16 +4771,22 @@ function focusActiveTag(rowId){
     if(!row || !row.querySelector) return;
     const tag = row.querySelector(".tag.active");
     if(!tag) return;
-    tag.classList.add("tag-pop");
-    setTimeout(function(){ tag.classList.remove("tag-pop"); }, 440);
+    /* 已经居中就不再滚动，避免连点时标签来回动 */
     try{
       const rr = row.getBoundingClientRect();
+      if(!rr.width) return;
       const tr = tag.getBoundingClientRect();
       const delta = (tr.left - rr.left) - (rr.width - tr.width) / 2;
-      if(typeof row.scrollTo === "function"){
-        row.scrollTo({ left: row.scrollLeft + delta, behavior: "smooth" });
-      } else {
-        row.scrollLeft = row.scrollLeft + delta;
+      if(!tag.classList.contains("tag-pop")){
+        tag.classList.add("tag-pop");
+        setTimeout(function(){ tag.classList.remove("tag-pop"); }, 440);
+      }
+      if(Math.abs(delta) > 6){
+        if(typeof row.scrollTo === "function"){
+          row.scrollTo({ left: row.scrollLeft + delta, behavior: "smooth" });
+        } else {
+          row.scrollLeft = row.scrollLeft + delta;
+        }
       }
     }catch(err){ /* 布局信息不可用时忽略 */ }
   };
