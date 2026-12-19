@@ -1986,6 +1986,15 @@ body.subject-ee.dark-mode .vocab-list-container{
 }
 body.subject-ee.dark-mode .vocab-item-en{ color: #f8fafc; }
 body.subject-ee.dark-mode .vocab-item-cn{ color: #cbd5e1; }
+/* 黑夜 + 电工电子：切换提示用深色玻璃（补回丢失规则） */
+body.subject-ee.dark-mode .top-bar-msg.show{
+  background: rgba(6,78,59,0.60);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  border-color: rgba(110,231,183,0.30);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+  color: #6ee7b7;
+}
 </style>
 </head>
 <body>
@@ -2092,7 +2101,7 @@ body.subject-ee.dark-mode .vocab-item-cn{ color: #cbd5e1; }
           <button type="button" class="install-btn" id="installBtn" onclick="event.stopPropagation(); doInstall()" style="display:none">立即安装</button>
         </div>
       </div>
-      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.5<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
+      <div class="home-credit">本网页由 赵志诚 同学 制作 · v2.0.6<span class="credit-note">题库、考点均符合《广西高等职业教育考试大纲与说明（电子与信息大类）2027年版》网络技术、电工电子部分</span></div>
     </div>
   </div>
   <!-- 词库类型选择界面 -->
